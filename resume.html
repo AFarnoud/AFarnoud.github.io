@@ -463,6 +463,107 @@
             font-size: 0.9em;
         }
 
+        .achievements-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .achievement-item {
+            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-left: 4px solid var(--accent-teal);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(0, 217, 255, 0.4);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15);
+        }
+
+        .achievement-label {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .achievement-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .publications-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: pub-counter;
+        }
+
+        .publications-list li {
+            counter-increment: pub-counter;
+            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
+            padding: 15px 20px 15px 55px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-cyan);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .publications-list li::before {
+            content: counter(pub-counter) '.';
+            position: absolute;
+            left: 18px;
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .publications-list li:hover {
+            transform: translateX(5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15);
+        }
+
+        .publications-list li em {
+            color: var(--accent-teal);
+            font-style: italic;
+        }
+
+        .references-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .references-list li {
+            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .references-list li:hover {
+            transform: translateX(5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15);
+        }
+
+        .reference-name {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .reference-title {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
         .publications-note {
             background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
             padding: 20px;
@@ -581,17 +682,43 @@
         </div>
 
         <div class="content">
-            <!-- Professional Summary -->
+            <!-- Executive Summary -->
             <div class="section">
-                <h2 class="section-title">Professional Summary</h2>
+                <h2 class="section-title">Executive Summary</h2>
                 <div class="summary-text">
                     <ul>
-                        <li>Led AI initiatives in clinical pharmacology, integrating LLMs and multi-agent solutions for regulatory-compliant clinical data analysis</li>
-                        <li>Leadership experience managing cross-functional teams of clinical data scientists, software engineers, and IT teams in international settings</li>
-                        <li>Technical background in machine learning, biostatistics, and quantitative pharmacology with focus on regulatory-compliant AI implementations</li>
-                        <li>Academic foundation in AI/ML and computational sciences with proven track record in collaborative research and industry partnerships</li>
-                        <li>Multilingual professional with deep understanding of European research environments and pharmaceutical development processes</li>
+                        <li>Strategic AI leader with 10+ years of experience at the intersection of artificial intelligence, pharmacometrics, and drug development.</li>
+                        <li>Currently directing AI integration across clinical pharmacology and pharmacometrics at Boehringer Ingelheim, leading a team of 15 specialists and delivering production-grade AI solutions for 100+ end users.</li>
+                        <li>Proven track record of building AI-powered pharmacometrics platforms that reduce analyses timelines, with deep technical expertise spanning population PK/PD, quantitative systems pharmacology, and regulatory-facing deliverables.</li>
+                        <li>Published 40+ scientific articles including three in Nature Communications. Co-founder of two AI ventures. Seeking a Director-level leadership role to drive AI transformation in pharmacometrics and quantitative pharmacology.</li>
                     </ul>
+                </div>
+            </div>
+
+            <!-- Key Leadership Achievements -->
+            <div class="section">
+                <h2 class="section-title">Key Leadership Achievements</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-item">
+                        <div class="achievement-label">Team Building</div>
+                        <div class="achievement-text">Built and led a cross-functional AI team of 15 specialists</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-label">AI Product Delivery</div>
+                        <div class="achievement-text">Delivered QSP-Copilot achieving 40% time reduction in analysis, published in CPT:PSP</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-label">Platform Strategy</div>
+                        <div class="achievement-text">Developed AI platform enabling agentic workflows for 100+ users on submission-relevant clinical pharmacology analyses</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-label">Entrepreneurship</div>
+                        <div class="achievement-text">Co-founded FireQSP (AI-powered QSP Model development platform)</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-label">Industry Partnerships</div>
+                        <div class="achievement-text">Cross-industry AI collaborations with AbbVie, Sanofi, Roche, and GSK across pharmacometrics groups</div>
+                    </div>
                 </div>
             </div>
 
@@ -602,69 +729,52 @@
                 <div class="job-card">
                     <div class="job-header">
                         <div>
-                            <div class="job-title">Co-Founder</div>
-                            <div class="job-company">FireQSP</div>
-                            <div class="job-location">Munich, Germany</div>
-                        </div>
-                        <div class="job-date">Sept 2024 - Present</div>
-                    </div>
-                    <ul class="job-achievements">
-                        <li>Architected multi-agentic workflow to accelerate QSP model development</li>
-                    </ul>
-                    <p style="margin-top: 10px;"><a href="https://fireqsp.com/" target="_blank" style="color: #4ecca3; text-decoration: none; font-weight: 600;">🔗 fireqsp.com</a></p>
-                </div>
-
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Clinical Pharmacology AI Group Lead</div>
-                            <div class="job-company">Clinical Pharmacology Group - Boehringer Ingelheim</div>
+                            <div class="job-title">Clinical Pharmacology AI Team Lead</div>
+                            <div class="job-company">Boehringer Ingelheim</div>
                             <div class="job-location">Biberach, Germany</div>
                         </div>
                         <div class="job-date">Sept 2024 - Present</div>
                     </div>
                     <ul class="job-achievements">
-                        <li>Coordinated multidisciplinary team of 15 specialists across clinical data science, software engineering, and pharmacometrics</li>
-                        <li>Developed Clinical Pharmacology AI platform enabling agentic workflows for 60+ users working on submission-relevant analysis</li>
-                        <li>Provided strategic consultation to Clinical Pharmacology leadership team on implementing agentic workflows for departmental transformation</li>
-                        <li>Architected cloud migration strategy for clinical pharmacology department ensuring scalable computational infrastructure</li>
-                        <li>Represented Boehringer Ingelheim in cross-industry AI initiatives including clinical pharmacology AI, biomarker AI, and QSP AI (collaborations with AbbVie, Sanofi, and Roche, etc.)</li>
+                        <li>Direct a team of 15 specialists across clinical data science, software engineering, and pharmacometrics, driving AI strategy for the entire Clinical Pharmacology department</li>
+                        <li>Architected and deployed the Clinical Pharmacology AI platform with agentic workflows supporting 100+ users on submission-relevant PK/PD and QSP analyses</li>
+                        <li>Delivered QSP-Copilot, an AI-augmented platform that semi-automates quantitative systems pharmacology model development, reducing cycle times by 40%</li>
+                        <li>Provided strategic consultation to senior leadership on departmental AI transformation, including cloud migration strategy for scalable GxP-compliant infrastructure</li>
+                        <li>Managed multi-year AI portfolio budget allocations across vendor contracts, internal projects, and strategic partnerships</li>
                     </ul>
                 </div>
 
                 <div class="job-card">
                     <div class="job-header">
                         <div>
-                            <div class="job-title">Co-founder</div>
-                            <div class="job-company">PolarisAI</div>
-                            <div class="job-location">Munich, Germany</div>
+                            <div class="job-title">Co-Founder</div>
+                            <div class="job-company">FireQSP</div>
+                            <div class="job-location">Biberach, Germany</div>
                         </div>
                         <div class="job-date">July 2023 - Present</div>
                     </div>
                     <ul class="job-achievements">
-                        <li>Co-founded a startup leveraging tech and machine learning for asset investment</li>
-                        <li>Developed AI-driven software that utilized fundamental and technical analysis, combined with advanced ML and statistical methods</li>
-                        <li>Successfully launched a software for effective investment portfolio management</li>
+                        <li>Co-founded FireQSP, the first-to-market AI-powered platform for semi-automated QSP model development</li>
+                        <li>Led full-stack product development including architecture design, ML pipeline implementation, and go-to-market strategy</li>
                     </ul>
-                    <p style="margin-top: 10px;"><a href="https://polarisai.at/" target="_blank" style="color: #4ecca3; text-decoration: none; font-weight: 600;">🔗 polarisai.at</a></p>
+                    <p style="margin-top: 10px;"><a href="https://fireqsp.com/" target="_blank" style="color: #4ecca3; text-decoration: none; font-weight: 600;">fireqsp.com</a></p>
                 </div>
 
                 <div class="job-card">
                     <div class="job-header">
                         <div>
-                            <div class="job-title">Senior Clinical Data Scientist - ML Group co-Lead</div>
-                            <div class="job-company">Translational Medicine and Clinical Pharmacology - Boehringer Ingelheim</div>
+                            <div class="job-title">Clinical Data Science - ML Working Group Lead</div>
+                            <div class="job-company">Boehringer Ingelheim</div>
                             <div class="job-location">Biberach, Germany</div>
                         </div>
                         <div class="job-date">Jan 2023 - Sept 2024</div>
                     </div>
                     <ul class="job-achievements">
-                        <li>Coordinated Data & Tech ML activities within cross-functional working groups for machine learning strategy development</li>
-                        <li>Conducted biomarker analysis for NAFLD fibrosis stage prediction using advanced machine learning and statistical modeling approaches</li>
-                        <li>Co-led academic collaboration with the University of Tübingen on physics-informed neural networks application in systems pharmacology for Chronic Kidney Disease research</li>
-                        <li>Coordinated cross-functional team of 8 specialists (IT, Quality, Business) to establish robust computational infrastructure for TMCP data analysis teams</li>
-                        <li>Established validated computing environment leading cross-functional teams (IT, Quality, Business) for clinical data science applications</li>
-                        <li>Supervised research personnel including interns and postdoctoral researchers while publishing 20+ scientific articles including two in Nature Communications</li>
+                        <li>Led ML & Tech strategy development across Translational Medicine and Clinical Pharmacology department, coordinating cross-functional working groups</li>
+                        <li>Initiated academic collaboration with University of Tubingen on physics-informed neural networks for QSP modeling in Chronic Kidney Disease</li>
+                        <li>Coordinated a cross-functional team of 8 (IT, Quality, Business) to build a validated GxP computing environment for clinical data science</li>
+                        <li>Drove biomarker discovery using ML for NAFLD fibrosis stage prediction, contributing to clinical decision-making</li>
+                        <li>Supervised postdoctoral researchers and interns; published 20+ articles including two in Nature Communications</li>
                     </ul>
                 </div>
 
@@ -672,18 +782,16 @@
                     <div class="job-header">
                         <div>
                             <div class="job-title">Senior Pharmacometrician</div>
-                            <div class="job-company">Translational Medicine and Clinical Pharmacology - Boehringer Ingelheim</div>
+                            <div class="job-company">Boehringer Ingelheim</div>
                             <div class="job-location">Ingelheim, Germany</div>
                         </div>
                         <div class="job-date">March 2022 - Dec 2022</div>
                     </div>
                     <ul class="job-achievements">
-                        <li>Established knowledge transfer programs including Pharmacometrics Knowledge Hour, providing training on R, machine learning, and advanced statistical methodologies</li>
-                        <li>Managed clinical data science projects in collaboration with external CROs, delivering analysis reports for regulatory submissions</li>
-                        <li>Applied innovative methodologies integrating physics-informed neural networks with nonlinear mixed effects models, presenting results at conferences</li>
-                        <li>Evaluated statistical and ML methods for PKPD analysis supporting clinical trial decision-making across oncology portfolio</li>
-                        <li>Participated in cross-functional working groups and coordinated industry collaborations with academic experts</li>
-                        <li>Coordinated pharmacometrics AI/ML strategic roadmap development and implementation across therapeutic areas</li>
+                        <li>Developed and led the pharmacometrics AI/ML strategic roadmap across therapeutic areas</li>
+                        <li>Managed CRO partnerships delivering pharmacometrics analysis reports for regulatory submissions (Oncology)</li>
+                        <li>Performed hands-on population PK/PD modeling in NONMEM, including platelet count modeling to support clinical development decisions</li>
+                        <li>Founded the Pharmacometrics Knowledge Hour, an internal training program on R, ML, and advanced statistical methods</li>
                     </ul>
                 </div>
 
@@ -691,19 +799,17 @@
                     <div class="job-header">
                         <div>
                             <div class="job-title">Postdoctoral Researcher</div>
-                            <div class="job-company">Institute of Computational Biology - Helmholtz AI/Helmholtz Munich</div>
+                            <div class="job-company">Helmholtz AI/Helmholtz Munich</div>
                             <div class="job-location">Munich, Germany</div>
                         </div>
                         <div class="job-date">July 2018 - March 2022</div>
                     </div>
                     <ul class="job-achievements">
-                        <li>Managed research team supervising 2 PhD and 8 Master's students in computational biology projects</li>
-                        <li>Co-led international consortium project SmartNanoTox with 9 European partners and €8M total funding, developing MATLAB-based computational frameworks</li>
-                        <li>Coordinated academic partnerships with Karolinska Institute and Technical University of Munich on AI solutions for inflammatory disease research</li>
-                        <li>Developed computational analysis platform for spatial transcriptomics in inflammatory skin diseases, published in Nature Communications</li>
-                        <li>Contributed as AI lead for ML-driven pharmacometrics analysis for EU project UNITE4TB, collaboration with GSK</li>
-                        <li>Managed €4M collaborative project with Fraunhofer and Max Planck Institutes on nano-drug delivery computational pharmacology</li>
-                        <li>Presented and published scientific articles in conferences and journals</li>
+                        <li>Managed a research team of 2 PhD and 8 Master's students across computational biology and pharmacometrics</li>
+                        <li>Co-led the EU SmartNanoTox consortium (9 European partners, &euro;8M total funding) developing computational pharmacology frameworks</li>
+                        <li>AI lead for ML-driven pharmacometrics analysis in EU UNITE4TB project, collaboration with GSK</li>
+                        <li>Managed &euro;4M collaborative project with Fraunhofer and Max Planck Institutes on nano-drug delivery computational pharmacology</li>
+                        <li>Developed spatial transcriptomics analysis platform for inflammatory skin diseases (published in Nature Communications)</li>
                     </ul>
                 </div>
 
@@ -711,37 +817,15 @@
                     <div class="job-header">
                         <div>
                             <div class="job-title">Research Scientist</div>
-                            <div class="job-company">Interdisciplinary Center for Scientific Computing - University of Heidelberg</div>
+                            <div class="job-company">University of Heidelberg - Interdisciplinary Center for Scientific Computing</div>
                             <div class="job-location">Heidelberg, Germany</div>
                         </div>
                         <div class="job-date">Feb 2015 - June 2018</div>
                     </div>
                     <ul class="job-achievements">
-                        <li>Solved partial differential equations (PDEs) using high performance computers (HPC)</li>
-                        <li>Image processing and Segmentation of 3D complex human airways from CT images</li>
-                        <li>Optimized the drug delivery device of PARI Respiratory Equipment Inc.</li>
-                        <li>Image processing and segmentation of human respiratory system from CT images</li>
-                        <li>Presented technical reports in R&D department of industrial partner</li>
-                        <li>Published and presented results in journals and conferences</li>
-                    </ul>
-                </div>
-
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Research Engineer</div>
-                            <div class="job-company">R&D - BEKO AG / TOBB University of Economics and Technology</div>
-                            <div class="job-location">Ankara, Turkey</div>
-                        </div>
-                        <div class="job-date">March 2013 - Dec 2014</div>
-                    </div>
-                    <ul class="job-achievements">
-                        <li>Developed software for PDEs</li>
-                        <li>Optimized the efficiency of washing drying machines of BEKO</li>
-                        <li>Teaching assistant for C++, Engineering Mathematics courses</li>
-                        <li>Top student at department of mechanical engineering (Note: 1.0)</li>
-                        <li>Full fund scholarship from Turkish Ministry of Science and Technology</li>
-                        <li>Paul Eisenklam young researcher travel award (ILASS14 Conference, Bremen, Germany)</li>
+                        <li>Developed computational PDE models using high-performance computing (HPC) for respiratory drug delivery optimization</li>
+                        <li>3D image processing and segmentation of complex human airways from CT images</li>
+                        <li>Industrial collaboration with PARI Respiratory Equipment Inc. on inhaler device optimization</li>
                     </ul>
                 </div>
             </div>
@@ -751,7 +835,7 @@
                 <h2 class="section-title">Education</h2>
 
                 <div class="education-item">
-                    <div class="education-title">PhD, Faculty of Natural Sciences and Mathematics</div>
+                    <div class="education-title">PhD, Faculty of Natural Sciences and Applied Mathematics</div>
                     <div class="education-details">Interdisciplinary Center for Scientific Computing, Heidelberg University | Heidelberg, Germany | Feb 2015 - June 2018</div>
                 </div>
 
@@ -777,7 +861,7 @@
                 <div class="skills-grid">
                     <div class="skill-category">
                         <h3>ML & GenAI</h3>
-                        <p>Neural Networks | Conventional ML (classification, clustering, regression) | Gen AI (LLMs, Transformers, Prompt Engineering) | Agentic AI Workflows | RAG Systems | Enterprise AI | Databricks | Cloud Computing (GxP-Compliant)</p>
+                        <p>NNs | Conventional ML (classification, clustering, regression) | Gen AI (LLMs, Transformers, Prompt Engineering) | Agentic AI Workflows | RAG Systems | Enterprise AI | Databricks | Cloud Computing (GxP-Compliant)</p>
                     </div>
                     <div class="skill-category">
                         <h3>Clinical Data Science</h3>
@@ -868,13 +952,46 @@
             <!-- Selected Publications -->
             <div class="section">
                 <h2 class="section-title">Selected Scientific Publications</h2>
+                <ol class="publications-list">
+                    <li>QSP-Copilot: An AI-Augmented Platform for Accelerating Quantitative Systems Pharmacology Model Development, A Saini, A Farnoud*. <em>CPT: Pharmacometrics &amp; Systems Pharmacology</em>, 2025.</li>
+                    <li>Machine learning and pharmacometrics for prediction of pharmacokinetic data: differences, similarities and challenges illustrated with rifampicin. L Keutzer, H You, A Farnoud, J Nyberg, SG Wicha, G Maher-Edwards. <em>Pharmaceutics</em>, 14 (8), 1530, 2022.</li>
+                    <li>Predictive AI in Clinical Pharmacology: A Call to Action to Develop Robust Benchmarking Practices, AV Ponce-Bobadilla, D Bram, A Farnoud, H Frohlich, et al., <em>CPT: Pharmacometrics &amp; Systems Pharmacology</em>, 2025.</li>
+                    <li>Can artificial intelligence accelerate preclinical drug discovery and precision medicine? A Farnoud*, AJ Ohnmacht, M Meinel, MP Menden. <em>Expert Opinion on Drug Discovery</em> (Editorial), 17 (7), 661-665, 2022.</li>
+                    <li>A Neural Networks-assisted NLME Framework: Case Study on Modeling Platelet Counts. R Najafi Zare, D Busse, I Neldemo, A Perez-Pitarch, L Friberg, A Farnoud*. <em>Population Approach Group Europe (PAGE 2024)</em>, 2024.</li>
+                    <li>LungVis 1.0: an automatic AI-powered 3D imaging ecosystem unveils spatial profiling of nanoparticle delivery and acinar migration of lung macrophages. L Yang, P Kumar, A Sengupta, A Farnoud, R Shen, D Trofimova, S Ziegler. <em>Nature Communications</em>, 2024.</li>
+                    <li>The oncology biomarker discovery framework reveals cetuximab and bevacizumab response patterns in metastatic colorectal cancer. AJ Ohnmacht, A Stahler, S Stintzing, DP Modest, JW Holch, A Farnoud, F Theis, M Menden. <em>Nature Communications</em>, 14 (1), 5391, 2023.</li>
+                    <li>Spatial transcriptomics landscape of lesions from non-communicable inflammatory skin diseases. A Schabitz, C Hillig, M Mubarak, M Jargosch, A Farnoud, E Scala. <em>Nature Communications</em>, 13 (1), 7729, 2022.</li>
+                    <li>Targeted drug delivery during radioembolization in a comprehensive hepatic artery system: A computational study. HK Param, H Tofighian, M Mokhlesabadi, M Nabaei, A Farnoud*. <em>Computers &amp; Mathematics with Applications</em>, 135, 193-205, 2023.</li>
+                    <li>Numerical and experimental analysis of drug inhalation in realistic human upper airway model. M Momeni Larimi, A Babamiri, M Biglarian, A Ramiar, R Tabe, A Farnoud*. <em>Pharmaceuticals</em>, 16 (3), 406, 2023.</li>
+                    <li>Numerical and machine learning analysis of the parameters affecting the regionally delivered nasal dose of nano-and micro-sized aerosolized drugs. A Farnoud*, H Tofighian, I Baumann, K Ahookhosh, O Pourmehran, X Cui. <em>Pharmaceuticals</em>, 16 (1), 81, 2023.</li>
+                    <li>Nonlinear simulation of mucociliary clearance: a three-dimensional study. MH Sedaghat, A Farnoud, O Schmid, O Abouali. <em>Journal of Non-Newtonian Fluid Mechanics</em>, 300, 104727, 2022.</li>
+                    <li>Flow structure and particle deposition analyses for optimization of a pressurized metered dose inhaler (pMDI) in a model of tracheobronchial airway. K Ahookhosh, M Saidi, M Mohammadpourfard, H Aminfar, A Farnoud*. <em>European Journal of Pharmaceutical Sciences</em>, 164, 105911, 2021.</li>
+                </ol>
                 <div class="publications-note">
-                    <p><strong>View complete publication list:</strong></p>
+                    <p><strong>Links to Academic Achievements:</strong></p>
                     <p><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ" target="_blank">Google Scholar</a> |
                     <a href="https://orcid.org/0000-0002-9298-5497" target="_blank">ORCID: 0000-0002-9298-5497</a> |
                     <a href="https://afarnoud.github.io/index.html" target="_blank">Personal Website</a></p>
-                    <p style="margin-top: 15px;">Recent highlights include publications in <strong>Nature Communications</strong> and <strong>CPT: Pharmacometrics & Systems Pharmacology</strong></p>
                 </div>
+            </div>
+
+            <!-- References -->
+            <div class="section">
+                <h2 class="section-title">References</h2>
+                <ul class="references-list">
+                    <li>
+                        <div class="reference-name">Dr. Thomas Arnhold</div>
+                        <div class="reference-title">Director, Clinical Pharmacology</div>
+                    </li>
+                    <li>
+                        <div class="reference-name">Prof. Dr. Dr. Fabian Theis</div>
+                        <div class="reference-title">Available and scanned</div>
+                    </li>
+                    <li>
+                        <div class="reference-name">Prof. Dr. Michael Menden</div>
+                        <div class="reference-title">Available on request</div>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
