@@ -255,7 +255,7 @@ thead th { border: 0; color: var(--soft); }
 }
 @media print {
   @page { margin: 15mm 16mm; }
-  html { font-size: 72%; }
+  html { font-size: 70%; }
   body { background: #fff; line-height: 1.42; }
   .top, .actions, .end, .skip, .filters, .cv-head img, .numbered + p a { display: none; }
   .wrap { width: 100%; }
@@ -264,7 +264,8 @@ thead th { border: 0; color: var(--soft); }
   .cv section { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.5rem 1.5rem; padding-block: 1.1rem; }
   .cv article + article { margin-top: 1.2rem; }
   .cv .points { gap: 0.25rem; }
-  .cv .facts, .cv .numbered { gap: 0.6rem; }
+  .cv .facts { gap: 0.6rem; }
+  .cv .numbered { gap: 0.25rem; font-size: 0.92em; }
   .cv h1 { font-size: 2.6rem; }
   h2, h3 { break-after: avoid; }
   article, .facts > div, .numbered li, .year li { break-inside: avoid; }
