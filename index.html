@@ -1,527 +1,254 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-    <title>Dr. Ali Farnoud | AI & Data Science Leader</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-dark: #0a0e27;
-            --secondary-dark: #151937;
-            --accent-cyan: #00d9ff;
-            --accent-purple: #8b5cf6;
-            --accent-teal: #4ecca3;
-            --text-primary: #e0e7ff;
-            --text-secondary: #a8b3cf;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
-            color: var(--text-primary);
-            line-height: 1.7;
-            min-height: 100vh;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.95) 0%, rgba(21, 25, 55, 0.95) 100%);
-            backdrop-filter: blur(10px);
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0, 217, 255, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
-        }
-
-        header h1 {
-            margin: 0;
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-teal) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 2em;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 15px 0 0 0;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        nav ul li {
-            margin: 0 20px;
-        }
-
-        nav ul li a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            padding: 8px 16px;
-            border-radius: 6px;
-            position: relative;
-        }
-
-        nav ul li a::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        nav ul li a:hover::before {
-            width: 80%;
-        }
-
-        nav ul li a:hover {
-            color: #6effd4;
-        }
-
-        /* Hero Section */
-        .hero {
-            max-width: 1400px;
-            margin: 60px auto;
-            padding: 0 40px;
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 50px;
-            align-items: start;
-        }
-
-        .hero-sidebar {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            padding: 30px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 217, 255, 0.1);
-            position: sticky;
-            top: 120px;
-        }
-
-        .hero-sidebar img {
-            width: 100%;
-            border-radius: 50%;
-            margin-bottom: 25px;
-            border: 4px solid var(--accent-cyan);
-            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
-        }
-
-        .hero-sidebar h2 {
-            margin-bottom: 20px;
-            color: var(--accent-cyan);
-            text-align: center;
-            font-size: 1.5em;
-            font-weight: 600;
-        }
-
-        .social-links {
-            list-style: none;
-            padding: 0;
-        }
-
-        .social-links li {
-            margin-bottom: 12px;
-        }
-
-        .social-links li a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            padding: 10px 15px;
-            border-radius: 8px;
-            background: rgba(99, 102, 241, 0.05);
-            border: 1px solid rgba(99, 102, 241, 0.1);
-        }
-
-        .social-links li a:hover {
-            background: rgba(0, 217, 255, 0.1);
-            color: var(--accent-cyan);
-            transform: translateX(5px);
-            border-color: rgba(0, 217, 255, 0.3);
-        }
-
-        .hero-content {
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-        }
-
-        .hero-intro {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.6) 0%, rgba(21, 25, 55, 0.6) 100%);
-            padding: 50px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 217, 255, 0.2);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-intro::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-teal));
-        }
-
-        .hero-intro h1 {
-            font-size: 2.8em;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 50%, var(--accent-teal) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .hero-intro .tagline {
-            font-size: 1.3em;
-            color: var(--text-secondary);
-            margin-bottom: 25px;
-            font-weight: 400;
-        }
-
-        .hero-intro p {
-            font-size: 1.1em;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        /* Expertise Cards */
-        .expertise-section {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .expertise-card {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 35px;
-            border-radius: 16px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .expertise-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .expertise-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.2);
-            border-color: rgba(0, 217, 255, 0.4);
-        }
-
-        .expertise-card:hover::before {
-            opacity: 1;
-        }
-
-        .expertise-card h3 {
-            color: var(--accent-cyan);
-            margin-bottom: 15px;
-            font-size: 1.4em;
-            font-weight: 600;
-        }
-
-        .expertise-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        .expertise-card ul {
-            list-style: none;
-            padding: 0;
-            margin-top: 15px;
-        }
-
-        .expertise-card ul li {
-            color: var(--text-secondary);
-            padding: 8px 0;
-            padding-left: 25px;
-            position: relative;
-        }
-
-        .expertise-card ul li::before {
-            content: '▸';
-            color: var(--accent-teal);
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            box-shadow: 0 10px 40px rgba(0, 217, 255, 0.1);
-        }
-
-        .cta-section h2 {
-            font-size: 2em;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .cta-section p {
-            color: var(--text-secondary);
-            font-size: 1.1em;
-            margin-bottom: 30px;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .cta-button {
-            padding: 15px 35px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05em;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-
-        .cta-button-primary {
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
-            color: white;
-            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.3);
-        }
-
-        .cta-button-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.4);
-        }
-
-        .cta-button-secondary {
-            border: 2px solid var(--accent-cyan);
-            color: var(--accent-cyan);
-            background: transparent;
-        }
-
-        .cta-button-secondary:hover {
-            background: rgba(0, 217, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.95) 0%, rgba(21, 25, 55, 0.95) 100%);
-            color: white;
-            text-align: center;
-            padding: 40px 0;
-            margin-top: 80px;
-            border-top: 1px solid rgba(0, 217, 255, 0.2);
-        }
-
-        .footer-links {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .footer-links a {
-            margin: 0 15px;
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            padding: 8px 16px;
-            border-radius: 6px;
-        }
-
-        .footer-links a:hover {
-            background: rgba(0, 217, 255, 0.1);
-            color: #6effd4;
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .hero-sidebar {
-                position: relative;
-                top: 0;
-            }
-
-            .hero-intro h1 {
-                font-size: 2.2em;
-            }
-
-            .expertise-section {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 0 20px;
-                margin: 30px auto;
-            }
-
-            .hero-intro {
-                padding: 30px;
-            }
-
-            .hero-intro h1 {
-                font-size: 1.8em;
-            }
-
-            .hero-intro .tagline {
-                font-size: 1.1em;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-            }
-
-            .cta-button {
-                width: 100%;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Farnoud, AI for pharmacometrics and drug development</title>
+  <meta name="description" content="Ali Farnoud leads the Clinical Pharmacology AI team at Boehringer Ingelheim. Research and platforms that bring language-model agents and machine learning to pharmacometrics and quantitative systems pharmacology.">
+  <link rel="canonical" href="https://afarnoud.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://afarnoud.github.io/">
+  <meta property="og:title" content="Ali Farnoud, AI for pharmacometrics and drug development">
+  <meta property="og:description" content="Research and platforms that bring language-model agents and machine learning to pharmacometrics and quantitative systems pharmacology.">
+  <meta property="og:image" content="https://afarnoud.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Ink and watercolor portrait of Ali Farnoud beside the words: I build AI for the models that guide drug development.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/dose.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ali Farnoud",
+    "honorificSuffix": "PhD",
+    "url": "https://afarnoud.github.io/",
+    "image": "https://afarnoud.github.io/assets/portrait-1200.webp",
+    "jobTitle": "Clinical Pharmacology AI Team Lead",
+    "worksFor": { "@type": "Organization", "name": "Boehringer Ingelheim" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Heidelberg University" },
+    "knowsAbout": ["Artificial intelligence", "Pharmacometrics", "Quantitative systems pharmacology", "Population PK/PD", "Drug development"],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=hMi526QAAAAJ",
+      "https://orcid.org/0000-0002-9298-5497",
+      "https://www.linkedin.com/in/ali-farnoud/",
+      "https://github.com/AFarnoud",
+      "https://www.researchgate.net/profile/Ali-Farnoud",
+      "https://x.com/Farnoud_Ali"
+    ]
+  }
+  </script>
 </head>
 <body>
-    <header>
-        <h1>Dr. Ali Farnoud</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="blog.html">Blog</a></li>
-            </ul>
-        </nav>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="hero">
-        <div class="hero-sidebar">
-            <img src="photo.jpg" alt="Dr. Ali Farnoud">
-            <h2>Dr. Ali Farnoud</h2>
-            <ul class="social-links">
-                <li><a href="https://www.linkedin.com/in/ali-farnoud/" target="_blank">LinkedIn</a></li>
-                <li><a href="https://github.com/AFarnoud/" target="_blank">GitHub</a></li>
-                <li><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ" target="_blank">Google Scholar</a></li>
-                <li><a href="https://orcid.org/0000-0002-9298-5497" target="_blank">ORCID</a></li>
-                <li><a href="https://www.researchgate.net/profile/Ali-Farnoud" target="_blank">ResearchGate</a></li>
-                <li><a href="https://x.com/Farnoud_Ali" target="_blank">Twitter</a></li>
-            </ul>
+<header class="wrap top">
+  <a class="brand" href="index.html">Ali Farnoud</a>
+  <nav aria-label="Main">
+    <a href="projects.html">Projects</a>
+    <a href="publications.html">Publications</a>
+    <a href="resume.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="wrap hero">
+    <h1>I build AI for the models that guide drug development.</h1>
+    <img class="portrait" src="assets/portrait-800.webp"
+         srcset="assets/portrait-480.webp 480w, assets/portrait-800.webp 800w, assets/portrait-1200.webp 1200w"
+         sizes="(max-width: 720px) 340px, (max-width: 1300px) 40vw, 480px"
+         width="1200" height="1285" fetchpriority="high"
+         alt="Ink and watercolor portrait of Ali Farnoud, smiling, in round glasses and a navy blazer.">
+    <div class="hero-text">
+      <p>I’m Ali Farnoud. At Boehringer Ingelheim I lead a team of 15 that brings language-model agents and machine learning to pharmacometrics and quantitative systems pharmacology: the modeling that helps choose a dose, design a trial and support a submission.</p>
+      <p class="actions">
+        <a class="button" href="projects.html">See the projects</a>
+        <a href="publications.html">Read the papers</a>
+      </p>
+      <ul class="profiles">
+        <li><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-9298-5497">ORCID</a></li>
+        <li><a href="https://www.linkedin.com/in/ali-farnoud/">LinkedIn</a></li>
+        <li><a href="https://github.com/AFarnoud">GitHub</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap dose" aria-labelledby="dose-title">
+    <div class="dose-grid">
+      <div class="dose-text">
+        <h2 id="dose-title">Find a dose that works for most patients</h2>
+        <p>Two people can take the same tablet and end up with very different amounts of drug in their blood. Try it on 200 virtual patients: keep as many as you can between the two dashed lines.</p>
+        <form id="dose-form">
+          <div class="amount"><label for="dose-mg">Dose</label><output id="dose-out" for="dose-mg">150 mg</output></div>
+          <input id="dose-mg" name="dose-mg" type="range" min="25" max="250" step="25" value="150">
+          <fieldset>
+            <legend>Times a day</legend>
+            <label><input type="radio" name="per-day" value="1"><span>1</span></label>
+            <label><input type="radio" name="per-day" value="2" checked><span>2</span></label>
+            <label><input type="radio" name="per-day" value="3"><span>3</span></label>
+          </fieldset>
+        </form>
+        <p class="result" aria-live="polite"><strong id="dose-count"></strong> virtual patients stay in range on <span id="dose-regimen"></span>.</p>
+        <svg class="dots" id="dose-dots" viewBox="0 0 350 112" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <figure>
+          <p class="legend meta">
+            <span><svg width="26" height="12" aria-hidden="true"><path d="M0 6H26" stroke="var(--ink)" stroke-width="2.5"/></svg>Median patient</span>
+            <span><svg width="26" height="12" aria-hidden="true"><path d="M0 6H26" stroke="var(--wash)" stroke-width="12"/></svg>Middle 90% of patients</span>
+            <span><svg width="26" height="12" aria-hidden="true"><path d="M0 6H26" stroke="var(--navy)" stroke-opacity=".45"/></svg>Single patients</span>
+            <span><svg width="26" height="12" aria-hidden="true"><path d="M0 6H26" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/></svg>Target range, 1 to 5 mg/L</span>
+          </p>
+          <div class="chart" id="dose-chart">
+            <svg tabindex="0" role="img" aria-label="Simulated drug concentration in blood plasma over five days, for the dose and schedule you chose. Use the left and right arrow keys to read values."></svg>
+            <div class="readout" id="dose-readout" role="status" hidden></div>
+          </div>
+          <noscript><p>This figure is a small simulation and needs JavaScript to run.</p></noscript>
+          <figcaption class="meta">Simulated data for an invented drug (one-compartment model, first-order absorption). For illustration only, not dosing advice.</figcaption>
+        </figure>
+        <details>
+          <summary>Show the steady-state numbers</summary>
+          <table>
+            <thead><tr><th scope="col">mg/L</th><th scope="col">Low (5%)</th><th scope="col">Median</th><th scope="col">High (95%)</th></tr></thead>
+            <tbody>
+              <tr id="dose-peak"><th scope="row">Highest level</th><td></td><td></td><td></td></tr>
+              <tr id="dose-trough"><th scope="row">Lowest level</th><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="built">
+    <div class="wrap">
+      <h2>For a real drug, that model has to be learned from trial data. I build platforms that help.</h2>
+      <ul>
+        <li>
+          <h3>Clinical Pharmacology AI platform</h3>
+          <p>Agentic workflows for submission-relevant PK/PD and systems pharmacology analyses at Boehringer Ingelheim. More than 100 people use it.</p>
+          <p class="meta"><a href="projects.html#platform">About the platform</a></p>
+        </li>
+        <li>
+          <h3>QSP-Copilot</h3>
+          <p>Language-model agents that take a quantitative systems pharmacology model from literature search to evaluation, with the modeler in control.</p>
+          <p class="meta"><a href="https://doi.org/10.1002/psp4.70127">Paper in CPT: Pharmacometrics &amp; Systems Pharmacology</a></p>
+        </li>
+        <li>
+          <h3>FireQSP</h3>
+          <p>The company I co-founded in 2023, with an AI platform for semi-automated development of systems pharmacology models.</p>
+          <p class="meta"><a href="https://fireqsp.com/">fireqsp.com</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="question">
+    <div class="wrap">
+      <h2>What will the pharmacometrician do once AI can model?</h2>
+      <div>
+        <div>
+          <p>James Lu, Mark Hadigol and I expect neither replacement nor business as usual. We argue that the role itself changes, from executor of models to architect of quantitative evidence.</p>
+          <a class="button" href="https://doi.org/10.20944/preprints202612.1685.v1">Read the preprint</a>
+          <p class="meta">The Next Generation Pharmacometricians. Preprints.org, December 2026, not yet peer reviewed.</p>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="hero-content">
-            <div class="hero-intro">
-                <h1>AI & Data Science Leader</h1>
-                <p class="tagline">Transforming Clinical Pharmacology and Financial Technology through Advanced AI</p>
-                <p>Leading AI initiatives at the intersection of pharmaceutical research and financial innovation. Specializing in multi-agentic AI systems, clinical data science, and machine learning applications that accelerate drug development and revolutionize portfolio management.</p>
-            </div>
+  <section class="wrap rows">
+    <h2>Research</h2>
 
-            <div class="expertise-section">
-                <div class="expertise-card">
-                    <h3>Clinical Pharmacology AI</h3>
-                    <p>Leading the development of AI-driven platforms for clinical pharmacology, enabling regulatory-compliant analysis and accelerating drug development timelines.</p>
-                    <ul>
-                        <li>Multi-agentic workflow systems</li>
-                        <li>Quantitative systems pharmacology</li>
-                        <li>Population PK/PD modeling</li>
-                        <li>GxP-compliant cloud infrastructure</li>
-                    </ul>
-                </div>
-
-                <div class="expertise-card">
-                    <h3>AI & Machine Learning</h3>
-                    <p>Architecting advanced AI solutions leveraging LLMs, transformers, and agentic workflows for complex scientific and financial applications.</p>
-                    <ul>
-                        <li>Large Language Models & RAG</li>
-                        <li>Neural networks & deep learning</li>
-                        <li>Prompt engineering & fine-tuning</li>
-                        <li>Enterprise AI deployment</li>
-                    </ul>
-                </div>
-
-                <div class="expertise-card">
-                    <h3>FinTech Innovation</h3>
-                    <p>Co-founding startups that combine cutting-edge AI with financial analysis to deliver intelligent portfolio management solutions.</p>
-                    <ul>
-                        <li>AI-driven portfolio optimization</li>
-                        <li>Fundamental & technical analysis</li>
-                        <li>Quantitative trading strategies</li>
-                        <li>Risk assessment models</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="cta-section">
-                <h2>Explore My Work</h2>
-                <p>Discover my latest projects, research publications, and professional journey</p>
-                <div class="cta-buttons">
-                    <a href="projects.html" class="cta-button cta-button-primary">View Projects</a>
-                    <a href="resume.html" class="cta-button cta-button-secondary">See Resume</a>
-                </div>
-            </div>
-        </div>
+    <div class="row">
+      <div>
+        <h3><a href="projects.html#agents">Agents that help build models</a></h3>
+        <p>A language model can propose a mechanism and write the equations. Knowing when to trust the result is harder, so this work pairs generation with statistical scoring and benchmarks.</p>
+      </div>
+      <ul class="papers">
+        <li>
+          <a href="https://proceedings.mlr.press/v306/wahl26a.html">A Probabilistic Framework for LLM-Based Model Discovery</a>
+          <span class="meta">ICML 2026</span>
+        </li>
+        <li>
+          <a href="https://doi.org/10.1002/psp4.70155">Predictive AI in Clinical Pharmacology: A Call to Action to Develop Robust Benchmarking Practices</a>
+          <span class="meta">CPT: Pharmacometrics &amp; Systems Pharmacology, 2026</span>
+        </li>
+      </ul>
     </div>
 
-    <footer>
-        <p>&copy; 2025 Ali Farnoud</p>
-        <div class="footer-links">
-            <a href="https://www.linkedin.com/in/ali-farnoud/" target="_blank">LinkedIn</a>
-            <a href="https://github.com/AFarnoud/" target="_blank">GitHub</a>
-            <a href="https://scholar.google.com/citations?user=hMi526QAAAAJ" target="_blank">Google Scholar</a>
-            <a href="https://orcid.org/0000-0002-9298-5497" target="_blank">ORCID</a>
-            <a href="https://www.researchgate.net/profile/Ali-Farnoud" target="_blank">ResearchGate</a>
-            <a href="https://x.com/Farnoud_Ali" target="_blank">Twitter</a>
-        </div>
-    </footer>
+    <div class="row">
+      <div>
+        <h3><a href="projects.html#pharmacometrics">Machine learning inside pharmacometrics</a></h3>
+        <p>Population models explain why patients differ. Machine learning is fast and flexible. I test the two on the same data, and combine them.</p>
+      </div>
+      <ul class="papers">
+        <li>
+          <a href="https://www.page-meeting.org/?abstract=11106">A Neural Networks-assisted NLME Framework: Case Study on Modeling Platelet Counts</a>
+          <span class="meta">PAGE 2024, conference abstract</span>
+        </li>
+        <li>
+          <a href="https://doi.org/10.3390/pharmaceutics14081530">Machine Learning and Pharmacometrics for Prediction of Pharmacokinetic Data</a>
+          <span class="meta">Pharmaceutics, 2022</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="row">
+      <div>
+        <h3><a href="projects.html#response">Who responds, and why</a></h3>
+        <p>Searching trial data for biomarkers that predict which treatment helps, and tissue data for the signals that drive disease.</p>
+      </div>
+      <ul class="papers">
+        <li>
+          <a href="https://doi.org/10.1038/s41467-023-41011-4">The Oncology Biomarker Discovery framework reveals cetuximab and bevacizumab response patterns in metastatic colorectal cancer</a>
+          <span class="meta">Nature Communications, 2023</span>
+        </li>
+        <li>
+          <a href="https://doi.org/10.1038/s41467-022-35319-w">Spatial transcriptomics landscape of lesions from non-communicable inflammatory skin diseases</a>
+          <span class="meta">Nature Communications, 2022</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="row">
+      <div>
+        <h3><a href="projects.html#delivery">Getting the drug to where it acts</a></h3>
+        <p>My PhD simulated how nasal sprays travel through a patient’s nose. Since then the work has reached the lungs, and machine learning has joined the physics.</p>
+      </div>
+      <ul class="papers">
+        <li>
+          <a href="https://doi.org/10.1038/s41467-024-54267-1">LungVis 1.0: an automatic AI-powered 3D imaging ecosystem unveils spatial profiling of nanoparticle delivery and acinar migration of lung macrophages</a>
+          <span class="meta">Nature Communications, 2024</span>
+        </li>
+        <li>
+          <a href="https://doi.org/10.3390/ph16010081">Numerical and Machine Learning Analysis of the Parameters Affecting the Regionally Delivered Nasal Dose of Nano- and Micro-Sized Aerosolized Drugs</a>
+          <span class="meta">Pharmaceuticals, 2023</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="end" id="contact">
+  <div class="wrap">
+    <h2>Working on AI in clinical pharmacology? Write to me.</h2>
+    <a class="mail" href="mailto:alifarnod@gmail.com">alifarnod@gmail.com</a>
+    <ul class="profiles">
+      <li><a href="https://www.linkedin.com/in/ali-farnoud/">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ">Google Scholar</a></li>
+      <li><a href="https://orcid.org/0000-0002-9298-5497">ORCID</a></li>
+      <li><a href="https://github.com/AFarnoud">GitHub</a></li>
+      <li><a href="https://www.researchgate.net/profile/Ali-Farnoud">ResearchGate</a></li>
+      <li><a href="https://x.com/Farnoud_Ali">X</a></li>
+    </ul>
+    <p class="meta">© 2026 Ali Farnoud. The views on this site are my own.</p>
+  </div>
+</footer>
 </body>
 </html>

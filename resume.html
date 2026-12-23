@@ -1,1011 +1,238 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-    <title>Dr. Ali Farnoud | Resume</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-dark: #0a0e27;
-            --secondary-dark: #151937;
-            --accent-cyan: #00d9ff;
-            --accent-purple: #8b5cf6;
-            --accent-teal: #4ecca3;
-            --text-primary: #e0e7ff;
-            --text-secondary: #a8b3cf;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
-            color: var(--text-primary);
-            line-height: 1.7;
-            min-height: 100vh;
-        }
-
-        header {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.95) 0%, rgba(21, 25, 55, 0.95) 100%);
-            backdrop-filter: blur(10px);
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0, 217, 255, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
-        }
-
-        header h1 {
-            margin: 0;
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-teal) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 2em;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 15px 0 0 0;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        nav ul li {
-            margin: 0 20px;
-        }
-
-        nav ul li a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            padding: 8px 16px;
-            border-radius: 6px;
-            position: relative;
-        }
-
-        nav ul li a::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        nav ul li a:hover::before {
-            width: 80%;
-        }
-
-        nav ul li a:hover {
-            color: #6effd4;
-        }
-
-        .container {
-            display: flex;
-            max-width: 1400px;
-            margin: 30px auto;
-            padding: 0 20px;
-            gap: 30px;
-        }
-
-        .sidebar {
-            width: 280px;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            padding: 30px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 217, 255, 0.1);
-            color: var(--text-primary);
-            height: fit-content;
-            position: sticky;
-            top: 120px;
-        }
-
-        .sidebar img {
-            width: 100%;
-            border-radius: 50%;
-            margin-bottom: 25px;
-            border: 4px solid var(--accent-cyan);
-            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
-        }
-
-        .sidebar h2 {
-            margin-bottom: 20px;
-            color: var(--accent-cyan);
-            text-align: center;
-            font-size: 1.5em;
-            font-weight: 600;
-        }
-
-        .contact-info {
-            margin-bottom: 25px;
-            padding: 15px;
-            background: rgba(99, 102, 241, 0.05);
-            border-radius: 8px;
-            border: 1px solid rgba(99, 102, 241, 0.1);
-        }
-
-        .contact-info p {
-            margin: 8px 0;
-            font-size: 0.9em;
-            word-break: break-word;
-            color: var(--text-secondary);
-        }
-
-        .contact-info a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact-info a:hover {
-            color: #6effd4;
-        }
-
-        .sidebar ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .sidebar ul li {
-            margin-bottom: 12px;
-        }
-
-        .sidebar ul li a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            padding: 10px 15px;
-            border-radius: 8px;
-            background: rgba(99, 102, 241, 0.05);
-            border: 1px solid rgba(99, 102, 241, 0.1);
-        }
-
-        .sidebar ul li a:hover {
-            background: rgba(0, 217, 255, 0.1);
-            color: var(--accent-cyan);
-            transform: translateX(5px);
-            border-color: rgba(0, 217, 255, 0.3);
-        }
-
-        .content {
-            flex: 1;
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.6) 0%, rgba(21, 25, 55, 0.6) 100%);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 217, 255, 0.2);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .section {
-            margin-bottom: 45px;
-            padding-bottom: 35px;
-            border-bottom: 2px solid rgba(0, 217, 255, 0.2);
-        }
-
-        .section:last-child {
-            border-bottom: none;
-        }
-
-        .section-title {
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 25px;
-            font-size: 1.8em;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .section-title::before {
-            content: '';
-            width: 5px;
-            height: 30px;
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
-            border-radius: 3px;
-        }
-
-        .summary-text {
-            background: rgba(59, 130, 246, 0.1);
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent-cyan);
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        .summary-text ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .summary-text ul li {
-            padding: 10px 0;
-            padding-left: 25px;
-            position: relative;
-        }
-
-        .summary-text ul li::before {
-            content: '▸';
-            color: var(--accent-teal);
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        .job-card {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 16px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .job-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .job-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.2);
-            border-color: rgba(0, 217, 255, 0.4);
-        }
-
-        .job-card:hover::before {
-            opacity: 1;
-        }
-
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .job-title {
-            color: var(--accent-cyan);
-            font-size: 1.3em;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .job-company {
-            color: var(--text-secondary);
-            font-size: 1em;
-            margin-bottom: 3px;
-        }
-
-        .job-location {
-            color: var(--text-secondary);
-            font-size: 0.9em;
-            opacity: 0.8;
-        }
-
-        .job-date {
-            color: var(--accent-cyan);
-            font-weight: 600;
-            font-size: 0.95em;
-            white-space: nowrap;
-        }
-
-        .job-achievements {
-            list-style: none;
-            padding: 0;
-            margin-top: 15px;
-        }
-
-        .job-achievements li {
-            padding: 8px 0 8px 25px;
-            position: relative;
-            line-height: 1.6;
-            color: var(--text-secondary);
-        }
-
-        .job-achievements li::before {
-            content: '●';
-            color: var(--accent-teal);
-            position: absolute;
-            left: 0;
-            font-size: 0.8em;
-        }
-
-        .education-item {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 16px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .education-item:hover {
-            border-color: rgba(0, 217, 255, 0.4);
-            box-shadow: 0 8px 25px rgba(0, 217, 255, 0.15);
-        }
-
-        .education-title {
-            color: var(--accent-cyan);
-            font-size: 1.2em;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .education-details {
-            color: var(--text-secondary);
-            font-size: 0.95em;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .skill-category {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 20px;
-            border-radius: 16px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .skill-category:hover {
-            border-color: rgba(0, 217, 255, 0.4);
-            box-shadow: 0 8px 25px rgba(0, 217, 255, 0.15);
-        }
-
-        .skill-category h3 {
-            color: var(--accent-cyan);
-            margin-bottom: 12px;
-            font-size: 1.1em;
-        }
-
-        .skill-category p {
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        .languages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .language-item {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-            border: 2px solid rgba(99, 102, 241, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .language-item:hover {
-            border-color: rgba(0, 217, 255, 0.5);
-            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15);
-        }
-
-        .language-name {
-            color: var(--accent-cyan);
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .language-level {
-            color: var(--text-secondary);
-            font-size: 0.9em;
-        }
-
-        .awards-list, .certificates-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .awards-list li, .certificates-list li {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 15px 20px;
-            margin-bottom: 12px;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent-cyan);
-            transition: all 0.3s ease;
-        }
-
-        .awards-list li:hover, .certificates-list li:hover {
-            transform: translateX(5px);
-            border-color: var(--accent-purple);
-            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15);
-        }
-
-        .award-title, .certificate-title {
-            color: var(--accent-cyan);
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .award-details, .certificate-details {
-            color: var(--text-secondary);
-            font-size: 0.9em;
-        }
-
-        .achievements-grid {
-            display: grid;
-            gap: 15px;
-        }
-
-        .achievement-item {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 18px 22px;
-            border-radius: 12px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            border-left: 4px solid var(--accent-teal);
-            transition: all 0.3s ease;
-        }
-
-        .achievement-item:hover {
-            transform: translateX(5px);
-            border-color: rgba(0, 217, 255, 0.4);
-            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15);
-        }
-
-        .achievement-label {
-            color: var(--accent-cyan);
-            font-weight: 700;
-            font-size: 1em;
-            margin-bottom: 5px;
-        }
-
-        .achievement-text {
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        .publications-list {
-            list-style: none;
-            padding: 0;
-            counter-reset: pub-counter;
-        }
-
-        .publications-list li {
-            counter-increment: pub-counter;
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 15px 20px 15px 55px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent-cyan);
-            color: var(--text-secondary);
-            line-height: 1.6;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .publications-list li::before {
-            content: counter(pub-counter) '.';
-            position: absolute;
-            left: 18px;
-            color: var(--accent-cyan);
-            font-weight: 700;
-        }
-
-        .publications-list li:hover {
-            transform: translateX(5px);
-            border-color: var(--accent-purple);
-            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15);
-        }
-
-        .publications-list li em {
-            color: var(--accent-teal);
-            font-style: italic;
-        }
-
-        .references-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .references-list li {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 15px 20px;
-            margin-bottom: 12px;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent-cyan);
-            transition: all 0.3s ease;
-        }
-
-        .references-list li:hover {
-            transform: translateX(5px);
-            border-color: var(--accent-purple);
-            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15);
-        }
-
-        .reference-name {
-            color: var(--accent-cyan);
-            font-weight: 600;
-            margin-bottom: 3px;
-        }
-
-        .reference-title {
-            color: var(--text-secondary);
-            font-size: 0.9em;
-        }
-
-        .publications-note {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
-            padding: 20px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 217, 255, 0.3);
-            text-align: center;
-            margin-top: 20px;
-            box-shadow: 0 8px 25px rgba(0, 217, 255, 0.1);
-        }
-
-        .publications-note p {
-            margin: 8px 0;
-            font-size: 1em;
-            color: var(--text-secondary);
-        }
-
-        .publications-note a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .publications-note a:hover {
-            color: #6effd4;
-        }
-
-        footer {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.95) 0%, rgba(21, 25, 55, 0.95) 100%);
-            color: white;
-            text-align: center;
-            padding: 40px 0;
-            margin-top: 80px;
-            border-top: 1px solid rgba(0, 217, 255, 0.2);
-        }
-
-        .social-media {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .social-media a {
-            margin: 0 15px;
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            padding: 8px 16px;
-            border-radius: 6px;
-        }
-
-        .social-media a:hover {
-            background: rgba(0, 217, 255, 0.1);
-            color: #6effd4;
-        }
-
-        @media (max-width: 968px) {
-            .container {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-                position: relative;
-                top: 0;
-            }
-
-            .content {
-                padding: 25px;
-            }
-
-            .section-title {
-                font-size: 1.5em;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume, Ali Farnoud</title>
+  <meta name="description" content="Resume of Ali Farnoud, Clinical Pharmacology AI Team Lead at Boehringer Ingelheim: AI, pharmacometrics, quantitative systems pharmacology and drug development.">
+  <link rel="canonical" href="https://afarnoud.github.io/resume.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afarnoud.github.io/resume.html">
+  <meta property="og:title" content="Resume, Ali Farnoud">
+  <meta property="og:description" content="Resume of Ali Farnoud, Clinical Pharmacology AI Team Lead at Boehringer Ingelheim: AI, pharmacometrics, quantitative systems pharmacology and drug development.">
+  <meta property="og:image" content="https://afarnoud.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <header>
-        <h1>Dr. Ali Farnoud</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="blog.html">Blog</a></li>
-            </ul>
-        </nav>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="container">
-        <div class="sidebar">
-            <img src="photo.jpg" alt="Dr. Ali Farnoud">
-            <h2>Dr. Ali Farnoud</h2>
+<header class="wrap top">
+  <a class="brand" href="index.html">Ali Farnoud</a>
+  <nav aria-label="Main">
+    <a href="projects.html">Projects</a>
+    <a href="publications.html">Publications</a>
+    <a href="resume.html" aria-current="page">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-            <div class="contact-info">
-                <p><strong>Location:</strong> Biberach an der Riß, Germany</p>
-                <p><strong>Email:</strong> <a href="mailto:alifarnod@gmail.com">alifarnod@gmail.com</a></p>
-            </div>
+<main id="main" class="wrap page cv">
 
-            <ul>
-                <li><a href="https://www.linkedin.com/in/ali-farnoud/" target="_blank">LinkedIn</a></li>
-                <li><a href="https://github.com/AFarnoud/" target="_blank">GitHub</a></li>
-                <li><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ" target="_blank">Google Scholar</a></li>
-                <li><a href="https://orcid.org/0000-0002-9298-5497" target="_blank">ORCID</a></li>
-                <li><a href="https://www.researchgate.net/profile/Ali-Farnoud" target="_blank">ResearchGate</a></li>
-                <li><a href="https://x.com/Farnoud_Ali" target="_blank">Twitter</a></li>
-            </ul>
-        </div>
-
-        <div class="content">
-            <!-- Executive Summary -->
-            <div class="section">
-                <h2 class="section-title">Executive Summary</h2>
-                <div class="summary-text">
-                    <ul>
-                        <li>Strategic AI leader with 10+ years of experience at the intersection of artificial intelligence, pharmacometrics, and drug development.</li>
-                        <li>Currently directing AI integration across clinical pharmacology and pharmacometrics at Boehringer Ingelheim, leading a team of 15 specialists and delivering production-grade AI solutions for 100+ end users.</li>
-                        <li>Proven track record of building AI-powered pharmacometrics platforms that reduce analyses timelines, with deep technical expertise spanning population PK/PD, quantitative systems pharmacology, and regulatory-facing deliverables.</li>
-                        <li>Published 40+ scientific articles including three in Nature Communications. Co-founder of two AI ventures. Seeking a Director-level leadership role to drive AI transformation in pharmacometrics and quantitative pharmacology.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Key Leadership Achievements -->
-            <div class="section">
-                <h2 class="section-title">Key Leadership Achievements</h2>
-                <div class="achievements-grid">
-                    <div class="achievement-item">
-                        <div class="achievement-label">Team Building</div>
-                        <div class="achievement-text">Built and led a cross-functional AI team of 15 specialists</div>
-                    </div>
-                    <div class="achievement-item">
-                        <div class="achievement-label">AI Product Delivery</div>
-                        <div class="achievement-text">Delivered QSP-Copilot achieving 40% time reduction in analysis, published in CPT:PSP</div>
-                    </div>
-                    <div class="achievement-item">
-                        <div class="achievement-label">Platform Strategy</div>
-                        <div class="achievement-text">Developed AI platform enabling agentic workflows for 100+ users on submission-relevant clinical pharmacology analyses</div>
-                    </div>
-                    <div class="achievement-item">
-                        <div class="achievement-label">Entrepreneurship</div>
-                        <div class="achievement-text">Co-founded FireQSP (AI-powered QSP Model development platform)</div>
-                    </div>
-                    <div class="achievement-item">
-                        <div class="achievement-label">Industry Partnerships</div>
-                        <div class="achievement-text">Cross-industry AI collaborations with AbbVie, Sanofi, Roche, and GSK across pharmacometrics groups</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Work Experience -->
-            <div class="section">
-                <h2 class="section-title">Work Experience</h2>
-
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Clinical Pharmacology AI Team Lead</div>
-                            <div class="job-company">Boehringer Ingelheim</div>
-                            <div class="job-location">Biberach, Germany</div>
-                        </div>
-                        <div class="job-date">Sept 2024 - Present</div>
-                    </div>
-                    <ul class="job-achievements">
-                        <li>Direct a team of 15 specialists across clinical data science, software engineering, and pharmacometrics, driving AI strategy for the entire Clinical Pharmacology department</li>
-                        <li>Architected and deployed the Clinical Pharmacology AI platform with agentic workflows supporting 100+ users on submission-relevant PK/PD and QSP analyses</li>
-                        <li>Delivered QSP-Copilot, an AI-augmented platform that semi-automates quantitative systems pharmacology model development, reducing cycle times by 40%</li>
-                        <li>Provided strategic consultation to senior leadership on departmental AI transformation, including cloud migration strategy for scalable GxP-compliant infrastructure</li>
-                        <li>Managed multi-year AI portfolio budget allocations across vendor contracts, internal projects, and strategic partnerships</li>
-                    </ul>
-                </div>
-
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Co-Founder</div>
-                            <div class="job-company">FireQSP</div>
-                            <div class="job-location">Biberach, Germany</div>
-                        </div>
-                        <div class="job-date">July 2023 - Present</div>
-                    </div>
-                    <ul class="job-achievements">
-                        <li>Co-founded FireQSP, the first-to-market AI-powered platform for semi-automated QSP model development</li>
-                        <li>Led full-stack product development including architecture design, ML pipeline implementation, and go-to-market strategy</li>
-                    </ul>
-                    <p style="margin-top: 10px;"><a href="https://fireqsp.com/" target="_blank" style="color: #4ecca3; text-decoration: none; font-weight: 600;">fireqsp.com</a></p>
-                </div>
-
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Clinical Data Science - ML Working Group Lead</div>
-                            <div class="job-company">Boehringer Ingelheim</div>
-                            <div class="job-location">Biberach, Germany</div>
-                        </div>
-                        <div class="job-date">Jan 2023 - Sept 2024</div>
-                    </div>
-                    <ul class="job-achievements">
-                        <li>Led ML & Tech strategy development across Translational Medicine and Clinical Pharmacology department, coordinating cross-functional working groups</li>
-                        <li>Initiated academic collaboration with University of Tubingen on physics-informed neural networks for QSP modeling in Chronic Kidney Disease</li>
-                        <li>Coordinated a cross-functional team of 8 (IT, Quality, Business) to build a validated GxP computing environment for clinical data science</li>
-                        <li>Drove biomarker discovery using ML for NAFLD fibrosis stage prediction, contributing to clinical decision-making</li>
-                        <li>Supervised postdoctoral researchers and interns; published 20+ articles including two in Nature Communications</li>
-                    </ul>
-                </div>
-
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Senior Pharmacometrician</div>
-                            <div class="job-company">Boehringer Ingelheim</div>
-                            <div class="job-location">Ingelheim, Germany</div>
-                        </div>
-                        <div class="job-date">March 2022 - Dec 2022</div>
-                    </div>
-                    <ul class="job-achievements">
-                        <li>Developed and led the pharmacometrics AI/ML strategic roadmap across therapeutic areas</li>
-                        <li>Managed CRO partnerships delivering pharmacometrics analysis reports for regulatory submissions (Oncology)</li>
-                        <li>Performed hands-on population PK/PD modeling in NONMEM, including platelet count modeling to support clinical development decisions</li>
-                        <li>Founded the Pharmacometrics Knowledge Hour, an internal training program on R, ML, and advanced statistical methods</li>
-                    </ul>
-                </div>
-
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Postdoctoral Researcher</div>
-                            <div class="job-company">Helmholtz AI/Helmholtz Munich</div>
-                            <div class="job-location">Munich, Germany</div>
-                        </div>
-                        <div class="job-date">July 2018 - March 2022</div>
-                    </div>
-                    <ul class="job-achievements">
-                        <li>Managed a research team of 2 PhD and 8 Master's students across computational biology and pharmacometrics</li>
-                        <li>Co-led the EU SmartNanoTox consortium (9 European partners, &euro;8M total funding) developing computational pharmacology frameworks</li>
-                        <li>AI lead for ML-driven pharmacometrics analysis in EU UNITE4TB project, collaboration with GSK</li>
-                        <li>Managed &euro;4M collaborative project with Fraunhofer and Max Planck Institutes on nano-drug delivery computational pharmacology</li>
-                        <li>Developed spatial transcriptomics analysis platform for inflammatory skin diseases (published in Nature Communications)</li>
-                    </ul>
-                </div>
-
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Research Scientist</div>
-                            <div class="job-company">University of Heidelberg - Interdisciplinary Center for Scientific Computing</div>
-                            <div class="job-location">Heidelberg, Germany</div>
-                        </div>
-                        <div class="job-date">Feb 2015 - June 2018</div>
-                    </div>
-                    <ul class="job-achievements">
-                        <li>Developed computational PDE models using high-performance computing (HPC) for respiratory drug delivery optimization</li>
-                        <li>3D image processing and segmentation of complex human airways from CT images</li>
-                        <li>Industrial collaboration with PARI Respiratory Equipment Inc. on inhaler device optimization</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Education -->
-            <div class="section">
-                <h2 class="section-title">Education</h2>
-
-                <div class="education-item">
-                    <div class="education-title">PhD, Faculty of Natural Sciences and Applied Mathematics</div>
-                    <div class="education-details">Interdisciplinary Center for Scientific Computing, Heidelberg University | Heidelberg, Germany | Feb 2015 - June 2018</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="education-title">M.Sc., Mechanical Engineering</div>
-                    <div class="education-details">TOBB University of Economics and Technology | Ankara, Turkey | March 2013 - Dec 2014</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="education-title">M.Sc., Mechanical Engineering</div>
-                    <div class="education-details">Gazi University | Ankara, Turkey | Jan 2012 - Feb 2013</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="education-title">B.A.Sc. Mechanical Engineering</div>
-                    <div class="education-details">University of Tabriz | Tabriz, Iran | Sept 2007 - Sept 2011</div>
-                </div>
-            </div>
-
-            <!-- Technical Competencies -->
-            <div class="section">
-                <h2 class="section-title">Technical Competencies</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>ML & GenAI</h3>
-                        <p>NNs | Conventional ML (classification, clustering, regression) | Gen AI (LLMs, Transformers, Prompt Engineering) | Agentic AI Workflows | RAG Systems | Enterprise AI | Databricks | Cloud Computing (GxP-Compliant)</p>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Clinical Data Science</h3>
-                        <p>Population PK/PD | Quantitative Pharmacology | Machine Learning | Biostatistics | Spatial Transcriptomics | Advanced Statistical Modeling</p>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Programming & Leadership</h3>
-                        <p>Python, R (Advanced) | MATLAB, Julia | Cross-Functional Team Management | Academic-Industry Leadership | International Project Leadership</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Languages -->
-            <div class="section">
-                <h2 class="section-title">Languages</h2>
-                <div class="languages-grid">
-                    <div class="language-item">
-                        <div class="language-name">English</div>
-                        <div class="language-level">Professional Working Proficiency</div>
-                    </div>
-                    <div class="language-item">
-                        <div class="language-name">German</div>
-                        <div class="language-level">Upper Intermediate (B2)</div>
-                    </div>
-                    <div class="language-item">
-                        <div class="language-name">Turkish</div>
-                        <div class="language-level">Native</div>
-                    </div>
-                    <div class="language-item">
-                        <div class="language-name">Persian</div>
-                        <div class="language-level">Native</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Certificates -->
-            <div class="section">
-                <h2 class="section-title">Certificates</h2>
-                <ul class="certificates-list">
-                    <li>
-                        <div class="certificate-title">Harvard Medical School - HMX Pro Pharmacology - Clinical Drug Development</div>
-                    </li>
-                    <li>
-                        <div class="certificate-title">Harvard Medical School - AI in Medicine - Natural Language Processing</div>
-                    </li>
-                    <li>
-                        <div class="certificate-title">Pharmacometrics Statistics, TACA Training</div>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Awards -->
-            <div class="section">
-                <h2 class="section-title">Awards</h2>
-                <ul class="awards-list">
-                    <li>
-                        <div class="award-title">Excellence Initiative Scholarship for PhD studies (2015 – 2018)</div>
-                        <div class="award-details">DFG (German Research Foundation)</div>
-                    </li>
-                    <li>
-                        <div class="award-title">Best Poster Presentation Award (12/2016)</div>
-                        <div class="award-details">HGS MathComp Annual Colloquium 2016 / Heidelberg University</div>
-                    </li>
-                    <li>
-                        <div class="award-title">Paul Eisenklam Young Researcher Travel Award (09/2014)</div>
-                        <div class="award-details">ILASS14 / 26th European Conference Liquid Atomization & Spray Systems</div>
-                    </li>
-                    <li>
-                        <div class="award-title">Scholarship for Master Studies (2013 – 2015)</div>
-                        <div class="award-details">Turkish Ministry of Science and Technology</div>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Editorial and Reviewing Activities -->
-            <div class="section">
-                <h2 class="section-title">Editorial and Reviewing Activities</h2>
-                <div class="education-item" style="margin-bottom: 15px;">
-                    <div class="education-title">Guest Editor</div>
-                    <div class="education-details">All Life, Pharmaceuticals, Fluids, Sinusitis</div>
-                </div>
-                <div class="education-item">
-                    <div class="education-title">Reviewer</div>
-                    <div class="education-details">Computers in Biology and Medicine, Advanced Sciences, PLOS ONE, Pharmaceutics, Pharmaceuticals, Physics of Fluids, Applied Sciences</div>
-                </div>
-            </div>
-
-            <!-- Selected Publications -->
-            <div class="section">
-                <h2 class="section-title">Selected Scientific Publications</h2>
-                <ol class="publications-list">
-                    <li>QSP-Copilot: An AI-Augmented Platform for Accelerating Quantitative Systems Pharmacology Model Development, A Saini, A Farnoud*. <em>CPT: Pharmacometrics &amp; Systems Pharmacology</em>, 2025.</li>
-                    <li>Machine learning and pharmacometrics for prediction of pharmacokinetic data: differences, similarities and challenges illustrated with rifampicin. L Keutzer, H You, A Farnoud, J Nyberg, SG Wicha, G Maher-Edwards. <em>Pharmaceutics</em>, 14 (8), 1530, 2022.</li>
-                    <li>Predictive AI in Clinical Pharmacology: A Call to Action to Develop Robust Benchmarking Practices, AV Ponce-Bobadilla, D Bram, A Farnoud, H Frohlich, et al., <em>CPT: Pharmacometrics &amp; Systems Pharmacology</em>, 2025.</li>
-                    <li>Can artificial intelligence accelerate preclinical drug discovery and precision medicine? A Farnoud*, AJ Ohnmacht, M Meinel, MP Menden. <em>Expert Opinion on Drug Discovery</em> (Editorial), 17 (7), 661-665, 2022.</li>
-                    <li>A Neural Networks-assisted NLME Framework: Case Study on Modeling Platelet Counts. R Najafi Zare, D Busse, I Neldemo, A Perez-Pitarch, L Friberg, A Farnoud*. <em>Population Approach Group Europe (PAGE 2024)</em>, 2024.</li>
-                    <li>LungVis 1.0: an automatic AI-powered 3D imaging ecosystem unveils spatial profiling of nanoparticle delivery and acinar migration of lung macrophages. L Yang, P Kumar, A Sengupta, A Farnoud, R Shen, D Trofimova, S Ziegler. <em>Nature Communications</em>, 2024.</li>
-                    <li>The oncology biomarker discovery framework reveals cetuximab and bevacizumab response patterns in metastatic colorectal cancer. AJ Ohnmacht, A Stahler, S Stintzing, DP Modest, JW Holch, A Farnoud, F Theis, M Menden. <em>Nature Communications</em>, 14 (1), 5391, 2023.</li>
-                    <li>Spatial transcriptomics landscape of lesions from non-communicable inflammatory skin diseases. A Schabitz, C Hillig, M Mubarak, M Jargosch, A Farnoud, E Scala. <em>Nature Communications</em>, 13 (1), 7729, 2022.</li>
-                    <li>Targeted drug delivery during radioembolization in a comprehensive hepatic artery system: A computational study. HK Param, H Tofighian, M Mokhlesabadi, M Nabaei, A Farnoud*. <em>Computers &amp; Mathematics with Applications</em>, 135, 193-205, 2023.</li>
-                    <li>Numerical and experimental analysis of drug inhalation in realistic human upper airway model. M Momeni Larimi, A Babamiri, M Biglarian, A Ramiar, R Tabe, A Farnoud*. <em>Pharmaceuticals</em>, 16 (3), 406, 2023.</li>
-                    <li>Numerical and machine learning analysis of the parameters affecting the regionally delivered nasal dose of nano-and micro-sized aerosolized drugs. A Farnoud*, H Tofighian, I Baumann, K Ahookhosh, O Pourmehran, X Cui. <em>Pharmaceuticals</em>, 16 (1), 81, 2023.</li>
-                    <li>Nonlinear simulation of mucociliary clearance: a three-dimensional study. MH Sedaghat, A Farnoud, O Schmid, O Abouali. <em>Journal of Non-Newtonian Fluid Mechanics</em>, 300, 104727, 2022.</li>
-                    <li>Flow structure and particle deposition analyses for optimization of a pressurized metered dose inhaler (pMDI) in a model of tracheobronchial airway. K Ahookhosh, M Saidi, M Mohammadpourfard, H Aminfar, A Farnoud*. <em>European Journal of Pharmaceutical Sciences</em>, 164, 105911, 2021.</li>
-                </ol>
-                <div class="publications-note">
-                    <p><strong>Links to Academic Achievements:</strong></p>
-                    <p><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ" target="_blank">Google Scholar</a> |
-                    <a href="https://orcid.org/0000-0002-9298-5497" target="_blank">ORCID: 0000-0002-9298-5497</a> |
-                    <a href="https://afarnoud.github.io/index.html" target="_blank">Personal Website</a></p>
-                </div>
-            </div>
-
-            <!-- References -->
-            <div class="section">
-                <h2 class="section-title">References</h2>
-                <ul class="references-list">
-                    <li>
-                        <div class="reference-name">Dr. Thomas Arnhold</div>
-                        <div class="reference-title">Director, Clinical Pharmacology</div>
-                    </li>
-                    <li>
-                        <div class="reference-name">Prof. Dr. Dr. Fabian Theis</div>
-                        <div class="reference-title">Available and scanned</div>
-                    </li>
-                    <li>
-                        <div class="reference-name">Prof. Dr. Michael Menden</div>
-                        <div class="reference-title">Available on request</div>
-                    </li>
-                </ul>
-            </div>
-        </div>
+  <div class="page-title cv-head">
+    <div>
+      <h1>Ali Farnoud, PhD</h1>
+      <p>Clinical Pharmacology AI Team Lead, Boehringer Ingelheim</p>
+      <ul class="profiles">
+        <li>Biberach an der Riß, Germany</li>
+        <li><a href="mailto:alifarnod@gmail.com">alifarnod@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/ali-farnoud/">linkedin.com/in/ali-farnoud</a></li>
+        <li><a href="https://orcid.org/0000-0002-9298-5497">ORCID 0000-0002-9298-5497</a></li>
+      </ul>
+      <p class="actions"><button class="button" type="button" onclick="print()">Print or save as PDF</button></p>
     </div>
+    <img src="assets/portrait-480.webp" width="480" height="514" alt="Ink and watercolor portrait of Ali Farnoud.">
+  </div>
 
-    <footer>
-        <p>&copy; 2025 Ali Farnoud</p>
-        <div class="social-media">
-            <a href="https://www.linkedin.com/in/ali-farnoud/" target="_blank">LinkedIn</a>
-            <a href="https://github.com/AFarnoud/" target="_blank">GitHub</a>
-            <a href="https://scholar.google.com/citations?user=hMi526QAAAAJ" target="_blank">Google Scholar</a>
-            <a href="https://orcid.org/0000-0002-9298-5497" target="_blank">ORCID</a>
-            <a href="https://www.researchgate.net/profile/Ali-Farnoud" target="_blank">ResearchGate</a>
-            <a href="https://x.com/Farnoud_Ali" target="_blank">Twitter</a>
-        </div>
-    </footer>
+  <section>
+    <h2>Executive summary</h2>
+    <ul class="points">
+      <li>Strategic AI leader with 10+ years of experience at the intersection of artificial intelligence, pharmacometrics, and drug development.</li>
+      <li>Currently directing AI integration across clinical pharmacology and pharmacometrics at Boehringer Ingelheim, leading a team of 15 specialists and delivering production-grade AI solutions for 100+ end users.</li>
+      <li>Proven track record of building AI-powered pharmacometrics platforms that reduce analysis timelines, with deep technical expertise spanning population PK/PD, quantitative systems pharmacology, and regulatory-facing deliverables.</li>
+      <li>Published 40+ scientific articles including three in Nature Communications. Co-founder of two AI ventures. Seeking a Director-level leadership role to drive AI transformation in pharmacometrics and quantitative pharmacology.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Key leadership achievements</h2>
+    <dl class="facts">
+      <div><dt>Team building</dt><dd>Built and led a cross-functional AI team of 15 specialists</dd></div>
+      <div><dt>AI product delivery</dt><dd>Delivered QSP-Copilot achieving 40% time reduction in analysis, published in CPT:PSP</dd></div>
+      <div><dt>Platform strategy</dt><dd>Developed AI platform enabling agentic workflows for 100+ users on submission-relevant clinical pharmacology analyses</dd></div>
+      <div><dt>Entrepreneurship</dt><dd>Co-founded FireQSP (AI-powered QSP model development platform)</dd></div>
+      <div><dt>Industry partnerships</dt><dd>Cross-industry AI collaborations with AbbVie, Sanofi, Roche, and GSK across pharmacometrics groups</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Work experience</h2>
+    <div>
+      <article>
+        <h3>Clinical Pharmacology AI Team Lead</h3>
+        <p class="meta">Boehringer Ingelheim, Biberach, Germany. Sept 2024 – Present</p>
+        <ul class="points">
+          <li>Direct a team of 15 specialists across clinical data science, software engineering, and pharmacometrics, driving AI strategy for the entire Clinical Pharmacology department</li>
+          <li>Architected and deployed the Clinical Pharmacology AI platform with agentic workflows supporting 100+ users on submission-relevant PK/PD and QSP analyses</li>
+          <li>Delivered QSP-Copilot, an AI-augmented platform that semi-automates quantitative systems pharmacology model development, reducing cycle times by 40%</li>
+          <li>Provided strategic consultation to senior leadership on departmental AI transformation, including cloud migration strategy for scalable GxP-compliant infrastructure</li>
+          <li>Managed multi-year AI portfolio budget allocations across vendor contracts, internal projects, and strategic partnerships</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Co-founder</h3>
+        <p class="meta"><a href="https://fireqsp.com/">FireQSP</a>, Biberach, Germany. July 2023 – Present</p>
+        <ul class="points">
+          <li>Co-founded FireQSP, the first-to-market AI-powered platform for semi-automated QSP model development</li>
+          <li>Led full-stack product development including architecture design, ML pipeline implementation, and go-to-market strategy</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Clinical Data Science, ML Working Group Lead</h3>
+        <p class="meta">Boehringer Ingelheim, Biberach, Germany. Jan 2023 – Sept 2024</p>
+        <ul class="points">
+          <li>Led ML &amp; Tech strategy development across Translational Medicine and Clinical Pharmacology department, coordinating cross-functional working groups</li>
+          <li>Initiated academic collaboration with University of Tübingen on physics-informed neural networks for QSP modeling in Chronic Kidney Disease</li>
+          <li>Coordinated a cross-functional team of 8 (IT, Quality, Business) to build a validated GxP computing environment for clinical data science</li>
+          <li>Drove biomarker discovery using ML for NAFLD fibrosis stage prediction, contributing to clinical decision-making</li>
+          <li>Supervised postdoctoral researchers and interns; published 20+ articles including two in Nature Communications</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Senior Pharmacometrician</h3>
+        <p class="meta">Boehringer Ingelheim, Ingelheim, Germany. March 2022 – Dec 2022</p>
+        <ul class="points">
+          <li>Developed and led the pharmacometrics AI/ML strategic roadmap across therapeutic areas</li>
+          <li>Managed CRO partnerships delivering pharmacometrics analysis reports for regulatory submissions (Oncology)</li>
+          <li>Performed hands-on population PK/PD modeling in NONMEM, including platelet count modeling to support clinical development decisions</li>
+          <li>Founded the Pharmacometrics Knowledge Hour, an internal training program on R, ML, and advanced statistical methods</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Postdoctoral Researcher</h3>
+        <p class="meta">Helmholtz AI / Helmholtz Munich, Munich, Germany. July 2018 – March 2022</p>
+        <ul class="points">
+          <li>Managed a research team of 2 PhD and 8 Master’s students across computational biology and pharmacometrics</li>
+          <li>Co-led the EU SmartNanoTox consortium (9 European partners, €8M total funding) developing computational pharmacology frameworks</li>
+          <li>AI lead for ML-driven pharmacometrics analysis in EU UNITE4TB project, collaboration with GSK</li>
+          <li>Managed €4M collaborative project with Fraunhofer and Max Planck Institutes on nano-drug delivery computational pharmacology</li>
+          <li>Developed spatial transcriptomics analysis platform for inflammatory skin diseases (published in Nature Communications)</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Research Scientist</h3>
+        <p class="meta">Heidelberg University, Interdisciplinary Center for Scientific Computing, Heidelberg, Germany. Feb 2015 – June 2018</p>
+        <ul class="points">
+          <li>Developed computational PDE models using high-performance computing (HPC) for respiratory drug delivery optimization</li>
+          <li>3D image processing and segmentation of complex human airways from CT images</li>
+          <li>Industrial collaboration with PARI Respiratory Equipment Inc. on inhaler device optimization</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <dl class="facts">
+      <div><dt>PhD, Faculty of Natural Sciences and Applied Mathematics</dt><dd>Interdisciplinary Center for Scientific Computing, Heidelberg University, Heidelberg, Germany</dd><dd class="meta">Feb 2015 – June 2018</dd></div>
+      <div><dt>M.Sc., Mechanical Engineering</dt><dd>TOBB University of Economics and Technology, Ankara, Turkey</dd><dd class="meta">March 2013 – Dec 2014</dd></div>
+      <div><dt>M.Sc., Mechanical Engineering</dt><dd>Gazi University, Ankara, Turkey</dd><dd class="meta">Jan 2012 – Feb 2013</dd></div>
+      <div><dt>B.A.Sc., Mechanical Engineering</dt><dd>University of Tabriz, Tabriz, Iran</dd><dd class="meta">Sept 2007 – Sept 2011</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Technical competencies</h2>
+    <dl class="facts">
+      <div><dt>ML and GenAI</dt><dd>Neural networks, conventional ML (classification, clustering, regression), generative AI (LLMs, transformers, prompt engineering), agentic AI workflows, RAG systems, enterprise AI, Databricks, cloud computing (GxP-compliant)</dd></div>
+      <div><dt>Clinical data science</dt><dd>Population PK/PD, quantitative pharmacology, machine learning, biostatistics, spatial transcriptomics, advanced statistical modeling</dd></div>
+      <div><dt>Programming and leadership</dt><dd>Python and R (advanced), MATLAB, Julia, cross-functional team management, academic-industry leadership, international project leadership</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <p>English (professional working proficiency), German (upper intermediate, B2), Turkish (native), Persian (native)</p>
+  </section>
+
+  <section>
+    <h2>Certificates</h2>
+    <ul class="points">
+      <li>Harvard Medical School, HMX Pro Pharmacology: Clinical Drug Development</li>
+      <li>Harvard Medical School, AI in Medicine: Natural Language Processing</li>
+      <li>Pharmacometrics Statistics, TACA Training</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Awards</h2>
+    <dl class="facts">
+      <div><dt>Excellence Initiative Scholarship for PhD studies</dt><dd>DFG (German Research Foundation), 2015 – 2018</dd></div>
+      <div><dt>Best Poster Presentation Award</dt><dd>HGS MathComp Annual Colloquium 2016, Heidelberg University, December 2016</dd></div>
+      <div><dt>Paul Eisenklam Young Researcher Travel Award</dt><dd>ILASS14, 26th European Conference on Liquid Atomization &amp; Spray Systems, September 2014</dd></div>
+      <div><dt>Scholarship for Master Studies</dt><dd>Turkish Ministry of Science and Technology, 2013 – 2015</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Editorial and reviewing</h2>
+    <dl class="facts">
+      <div><dt>Guest editor</dt><dd>All Life, Pharmaceuticals, Fluids, Sinusitis</dd></div>
+      <div><dt>Reviewer</dt><dd>Computers in Biology and Medicine, Advanced Sciences, PLOS ONE, Pharmaceutics, Pharmaceuticals, Physics of Fluids, Applied Sciences</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Selected publications</h2>
+    <div>
+      <ol class="numbered">
+        <li><a href="https://doi.org/10.1002/psp4.70127">QSP-Copilot: An AI-Augmented Platform for Accelerating Quantitative Systems Pharmacology Model Development</a>. A Saini, <strong>A Farnoud</strong>*. CPT: Pharmacometrics &amp; Systems Pharmacology, 2025.</li>
+        <li><a href="https://proceedings.mlr.press/v306/wahl26a.html">A Probabilistic Framework for LLM-Based Model Discovery</a>. S Wahl, R Schenk, <strong>A Farnoud</strong>, JH Macke, D Gedon. International Conference on Machine Learning (ICML), 2026.</li>
+        <li><a href="https://doi.org/10.3390/pharmaceutics14081530">Machine learning and pharmacometrics for prediction of pharmacokinetic data: differences, similarities and challenges illustrated with rifampicin</a>. L Keutzer, H You, <strong>A Farnoud</strong>, J Nyberg, SG Wicha, G Maher-Edwards, et al. Pharmaceutics, 14 (8), 1530, 2022.</li>
+        <li><a href="https://doi.org/10.1002/psp4.70155">Predictive AI in Clinical Pharmacology: A Call to Action to Develop Robust Benchmarking Practices</a>. AV Ponce-Bobadilla, D Bräm, <strong>A Farnoud</strong>, H Fröhlich, et al. CPT: Pharmacometrics &amp; Systems Pharmacology, 15 (1), e70155, 2026.</li>
+        <li><a href="https://doi.org/10.1080/17460441.2022.2090540">Can artificial intelligence accelerate preclinical drug discovery and precision medicine?</a> <strong>A Farnoud</strong>*, AJ Ohnmacht, M Meinel, MP Menden. Expert Opinion on Drug Discovery (Editorial), 17 (7), 661–665, 2022.</li>
+        <li><a href="https://www.page-meeting.org/?abstract=11106">A Neural Networks-assisted NLME Framework: Case Study on Modeling Platelet Counts</a>. R Najafi Zare, D Busse, I Neldemo, A Perez-Pitarch, L Friberg, <strong>A Farnoud</strong>*. Population Approach Group Europe (PAGE), 2024.</li>
+        <li><a href="https://doi.org/10.1038/s41467-024-54267-1">LungVis 1.0: an automatic AI-powered 3D imaging ecosystem unveils spatial profiling of nanoparticle delivery and acinar migration of lung macrophages</a>. L Yang, Q Liu, P Kumar, A Sengupta, <strong>A Farnoud</strong>, et al. Nature Communications, 15, 10138, 2024.</li>
+        <li><a href="https://doi.org/10.1038/s41467-023-41011-4">The oncology biomarker discovery framework reveals cetuximab and bevacizumab response patterns in metastatic colorectal cancer</a>. AJ Ohnmacht, A Stahler, S Stintzing, DP Modest, JW Holch, … <strong>A Farnoud</strong>, … MP Menden. Nature Communications, 14, 5391, 2023.</li>
+        <li><a href="https://doi.org/10.1038/s41467-022-35319-w">Spatial transcriptomics landscape of lesions from non-communicable inflammatory skin diseases</a>. A Schäbitz, C Hillig, M Mubarak, M Jargosch, <strong>A Farnoud</strong>, E Scala, et al. Nature Communications, 13, 7729, 2022.</li>
+        <li><a href="https://doi.org/10.1016/j.camwa.2023.02.007">Targeted drug delivery during radioembolization in a comprehensive hepatic artery system: A computational study</a>. HK Param, H Tofighian, M Mokhlesabadi, M Nabaei, <strong>A Farnoud</strong>*. Computers &amp; Mathematics with Applications, 135, 193–205, 2023.</li>
+        <li><a href="https://doi.org/10.3390/ph16030406">Numerical and experimental analysis of drug inhalation in realistic human upper airway model</a>. M Momeni Larimi, A Babamiri, M Biglarian, A Ramiar, R Tabe, K Inthavong, <strong>A Farnoud</strong>*. Pharmaceuticals, 16 (3), 406, 2023.</li>
+        <li><a href="https://doi.org/10.3390/ph16010081">Numerical and machine learning analysis of the parameters affecting the regionally delivered nasal dose of nano- and micro-sized aerosolized drugs</a>. <strong>A Farnoud</strong>*, H Tofighian, I Baumann, K Ahookhosh, O Pourmehran, X Cui, et al. Pharmaceuticals, 16 (1), 81, 2023.</li>
+        <li><a href="https://doi.org/10.1016/j.jnnfm.2021.104727">Nonlinear simulation of mucociliary clearance: a three-dimensional study</a>. MH Sedaghat, <strong>A Farnoud</strong>, O Schmid, O Abouali. Journal of Non-Newtonian Fluid Mechanics, 300, 104727, 2022.</li>
+        <li><a href="https://doi.org/10.1016/j.ejps.2021.105911">Flow structure and particle deposition analyses for optimization of a pressurized metered dose inhaler (pMDI) in a model of tracheobronchial airway</a>. K Ahookhosh, M Saidi, M Mohammadpourfard, H Aminfar, H Hamishehkar, <strong>A Farnoud</strong>*, O Schmid. European Journal of Pharmaceutical Sciences, 164, 105911, 2021.</li>
+      </ol>
+      <p class="meta">An asterisk marks the corresponding author. <a href="publications.html">All publications</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>References</h2>
+    <dl class="facts">
+      <div><dt>Dr. Thomas Arnhold</dt><dd>Director, Clinical Pharmacology</dd></div>
+      <div><dt>Prof. Dr. Dr. Fabian Theis</dt></div>
+      <div><dt>Prof. Dr. Michael Menden</dt></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="end" id="contact">
+  <div class="wrap">
+    <h2>Working on AI in clinical pharmacology? Write to me.</h2>
+    <a class="mail" href="mailto:alifarnod@gmail.com">alifarnod@gmail.com</a>
+    <ul class="profiles">
+      <li><a href="https://www.linkedin.com/in/ali-farnoud/">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ">Google Scholar</a></li>
+      <li><a href="https://orcid.org/0000-0002-9298-5497">ORCID</a></li>
+      <li><a href="https://github.com/AFarnoud">GitHub</a></li>
+      <li><a href="https://www.researchgate.net/profile/Ali-Farnoud">ResearchGate</a></li>
+      <li><a href="https://x.com/Farnoud_Ali">X</a></li>
+    </ul>
+    <p class="meta">© 2026 Ali Farnoud. The views on this site are my own.</p>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,333 +1,243 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-    <title>Dr. Ali Farnoud | AI and Tech Projects</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-dark: #0a0e27;
-            --secondary-dark: #151937;
-            --accent-cyan: #00d9ff;
-            --accent-purple: #8b5cf6;
-            --accent-teal: #4ecca3;
-            --text-primary: #e0e7ff;
-            --text-secondary: #a8b3cf;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
-            color: var(--text-primary);
-            line-height: 1.7;
-            min-height: 100vh;
-        }
-
-        header {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.95) 0%, rgba(21, 25, 55, 0.95) 100%);
-            backdrop-filter: blur(10px);
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0, 217, 255, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
-        }
-
-        header h1 {
-            margin: 0;
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-teal) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 2em;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 15px 0 0 0;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        nav ul li {
-            margin: 0 20px;
-        }
-
-        nav ul li a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            padding: 8px 16px;
-            border-radius: 6px;
-            position: relative;
-        }
-
-        nav ul li a::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        nav ul li a:hover::before {
-            width: 80%;
-        }
-
-        nav ul li a:hover {
-            color: #6effd4;
-        }
-        .container {
-            display: flex;
-            max-width: 1400px;
-            margin: 30px auto;
-            padding: 0 20px;
-            gap: 30px;
-        }
-
-        .sidebar {
-            width: 280px;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            padding: 30px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 217, 255, 0.1);
-            color: var(--text-primary);
-            height: fit-content;
-            position: sticky;
-            top: 120px;
-        }
-
-        .sidebar img {
-            width: 100%;
-            border-radius: 50%;
-            margin-bottom: 25px;
-            border: 4px solid var(--accent-cyan);
-            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
-        }
-
-        .sidebar h2 {
-            margin-bottom: 20px;
-            color: var(--accent-cyan);
-            text-align: center;
-            font-size: 1.5em;
-            font-weight: 600;
-        }
-
-        .sidebar ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .sidebar ul li {
-            margin-bottom: 12px;
-        }
-
-        .sidebar ul li a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            padding: 10px 15px;
-            border-radius: 8px;
-            background: rgba(99, 102, 241, 0.05);
-            border: 1px solid rgba(99, 102, 241, 0.1);
-        }
-
-        .sidebar ul li a:hover {
-            background: rgba(0, 217, 255, 0.1);
-            color: var(--accent-cyan);
-            transform: translateX(5px);
-            border-color: rgba(0, 217, 255, 0.3);
-        }
-
-        .content {
-            flex: 1;
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.6) 0%, rgba(21, 25, 55, 0.6) 100%);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 217, 255, 0.2);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .content h2 {
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 30px;
-            font-size: 2em;
-            font-weight: 700;
-            text-align: left;
-        }
-
-        .project-category {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.5) 0%, rgba(21, 25, 55, 0.5) 100%);
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 16px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-category::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .project-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.2);
-            border-color: rgba(0, 217, 255, 0.4);
-        }
-
-        .project-category:hover::before {
-            opacity: 1;
-        }
-
-        .project-category h3 {
-            margin-bottom: 10px;
-        }
-
-        .project-category h3 a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.3em;
-            transition: color 0.3s ease;
-        }
-
-        .project-category h3 a:hover {
-            color: #6effd4;
-        }
-
-        .project-category p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-top: 10px;
-        }
-
-        footer {
-            background: linear-gradient(135deg, rgba(15, 42, 68, 0.95) 0%, rgba(21, 25, 55, 0.95) 100%);
-            color: white;
-            text-align: center;
-            padding: 40px 0;
-            margin-top: 80px;
-            border-top: 1px solid rgba(0, 217, 255, 0.2);
-        }
-
-        .social-media {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .social-media a {
-            margin: 0 15px;
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            padding: 8px 16px;
-            border-radius: 6px;
-        }
-
-        .social-media a:hover {
-            background: rgba(0, 217, 255, 0.1);
-            color: #6effd4;
-        }
-
-        @media (max-width: 1024px) {
-            .container {
-                flex-direction: column;
-                gap: 30px;
-            }
-
-            .sidebar {
-                width: 100%;
-                position: relative;
-                top: 0;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects, Ali Farnoud</title>
+  <meta name="description" content="QSP-Copilot, ModelSMC, neural networks in population models, OncoBird, LungVis and other projects by Ali Farnoud, with the published results behind each one.">
+  <link rel="canonical" href="https://afarnoud.github.io/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afarnoud.github.io/projects.html">
+  <meta property="og:title" content="Projects, Ali Farnoud">
+  <meta property="og:description" content="AI agents, machine learning and mechanistic models for drug development, with the published results behind each project.">
+  <meta property="og:image" content="https://afarnoud.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <header>
-        <h1>Dr. Ali Farnoud</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="blog.html">Blog</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="container">
-        <div class="sidebar">
-            <img src="photo.jpg" alt="Dr. Ali Farnoud">
-            <h2>Dr. Ali Farnoud</h2>
-            <ul>
-                <li><a href="https://www.researchgate.net/profile/Ali-Farnoud">ResearchGate</a></li>
-                <li><a href="https://x.com/Farnoud_Ali">Twitter</a></li>
-                <li><a href="https://www.linkedin.com/in/ali-farnoud/">LinkedIn</a></li>
-                <li><a href="https://github.com/AFarnoud/">GitHub</a></li>
-                <li><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ">Google Scholar</a></li>
-                <li><a href="https://orcid.org/0000-0002-9298-5497">ORCID</a></li>
-            </ul>
-        </div>
-        <div class="content">
-            <h2>Projects</h2>
-            <div class="project-category">
-                <h3><a href="translational_medicine.html">Translational Medicine and Clinical Pharmacology Data Sciences</a></h3>
-            </div>
-            <div class="project-category">
-                <h3><a href="https://fireqsp.com/" target="_blank">FireQSP</a></h3>
-                <p>Multi-agentic AI platform accelerating quantitative systems pharmacology model development.</p>
-            </div>
-            <div class="project-category">
-                <h3><a href="https://polarisai.at/" target="_blank">PolarisAI</a></h3>
-                <p>AI-driven fintech platform combining machine learning with fundamental and technical analysis for intelligent portfolio management.</p>
-            </div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="brand" href="index.html">Ali Farnoud</a>
+  <nav aria-label="Main">
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="publications.html">Publications</a>
+    <a href="resume.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap page">
+
+  <div class="page-title">
+    <h1>Projects</h1>
+    <p>What I have built and studied, from language-model agents back to the airflow simulations I started with. The results quoted here come from the linked papers and abstracts.</p>
+  </div>
+
+  <section class="line" id="agents">
+    <h2>Agents that help build models</h2>
+
+    <article class="project">
+      <div>
+        <h3>QSP-Copilot</h3>
+        <p class="meta">With Anuraag Saini. CPT: Pharmacometrics &amp; Systems Pharmacology, 2025</p>
+        <p>A quantitative systems pharmacology (QSP) model describes how a disease works and how a drug changes it. Building one starts with weeks of reading.</p>
+        <p>QSP-Copilot hands that work to a group of language-model agents, from scoping and literature extraction to evaluation and reporting. The modeler reviews what they produce and can override it.</p>
+        <p>For blood coagulation it read 10 articles and returned 105 unique mechanisms, with 99.1% extraction precision. For Gaucher disease it read 9 and returned 68, with 100% precision.</p>
+        <p class="meta"><a href="https://doi.org/10.1002/psp4.70127">Read the paper</a></p>
+      </div>
+      <figure>
+        <dl class="bars">
+          <dt>Usual way</dt><dd class="usual" style="--share: 1">2 weeks</dd>
+          <dt>With QSP-Copilot</dt><dd style="--share: .6">6 days</dd>
+        </dl>
+        <figcaption class="meta">Time for literature review and effect-diagram validation in one internal project, a saving of about 40%.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>ModelSMC</h3>
+        <p class="meta">With Stefan Wahl, Raphaela Schenk, Jakob Macke and Daniel Gedon. ICML 2026</p>
+        <p>Language models can already propose mechanistic models, but most workflows improve them by hand-written rules. We treat the search as statistics: which models could have produced these data, and how probable is each?</p>
+        <p>ModelSMC keeps a population of candidate models. A language model proposes and refines them, and the likelihood of the data decides which ones survive. On real systems from neuroscience and pharmacology it found models with interpretable mechanisms and better predictive checks.</p>
+        <p class="meta"><a href="https://proceedings.mlr.press/v306/wahl26a.html">Read the paper</a></p>
+      </div>
+      <figure>
+        <!-- Eight candidate models: proposed, weighted by the data, then refined from the strongest. -->
+        <svg viewBox="0 0 360 222" role="img" aria-label="Diagram of one round. Eight equal candidate models are proposed, the data give each a different weight, and the strongest become the parents of the next eight.">
+          <g fill="none" stroke="var(--navy)" stroke-opacity=".45">
+            <path d="M36 44H180M36 68H180M36 92H180M36 116H180M36 140H180M36 164H180M36 188H180M36 212H180"/>
+            <path d="M180 68C252 68 252 44 324 44M180 68C252 68 252 68 324 68M180 68C252 68 252 92 324 92M180 140C252 140 252 116 324 116M180 140C252 140 252 140 324 140M180 140C252 140 252 164 324 164M180 140C252 140 252 188 324 188M180 188C252 188 252 212 324 212"/>
+          </g>
+          <g fill="var(--paper)" stroke="var(--navy)" stroke-width="1.5">
+            <circle cx="36" cy="44" r="5"/><circle cx="36" cy="68" r="5"/><circle cx="36" cy="92" r="5"/><circle cx="36" cy="116" r="5"/><circle cx="36" cy="140" r="5"/><circle cx="36" cy="164" r="5"/><circle cx="36" cy="188" r="5"/><circle cx="36" cy="212" r="5"/>
+          </g>
+          <g fill="var(--navy)">
+            <circle cx="180" cy="44" r="2.5"/><circle cx="180" cy="68" r="9"/><circle cx="180" cy="92" r="3"/><circle cx="180" cy="116" r="2"/><circle cx="180" cy="140" r="11"/><circle cx="180" cy="164" r="2.5"/><circle cx="180" cy="188" r="6"/><circle cx="180" cy="212" r="2"/>
+            <circle cx="324" cy="44" r="5"/><circle cx="324" cy="68" r="5"/><circle cx="324" cy="92" r="5"/><circle cx="324" cy="116" r="5"/><circle cx="324" cy="140" r="5"/><circle cx="324" cy="164" r="5"/><circle cx="324" cy="188" r="5"/><circle cx="324" cy="212" r="5"/>
+          </g>
+          <g fill="var(--ink)" text-anchor="middle"><text x="36" y="16">Propose</text><text x="180" y="16">Weigh by the data</text><text x="324" y="16">Refine</text></g>
+        </svg>
+        <figcaption class="meta">One round, drawn as a schematic. The strongest candidates become the starting point of the next round.</figcaption>
+      </figure>
+    </article>
+
+    <div class="project side">
+      <article id="platform">
+        <h3>Clinical Pharmacology AI platform</h3>
+        <p class="meta">Boehringer Ingelheim</p>
+        <p>Agentic workflows for submission-relevant PK/PD and QSP analyses, used by more than 100 people. I designed the architecture and direct the AI team of 15, which spans clinical data science, software engineering and pharmacometrics.</p>
+      </article>
+      <article>
+        <h3>Data exploration by chat</h3>
+        <p class="meta">With Julian Kurz. PAGE 2026, conference abstract</p>
+        <p>A small change to a clinical plot could mean days of waiting for a technical team. Here, agents write and run the R code on request and log every step. In tests with three user groups, those changes took minutes.</p>
+        <p class="meta"><a href="https://www.page-meeting.org/?abstract=11917">Read the abstract</a></p>
+      </article>
+      <article>
+        <h3>FireQSP</h3>
+        <p class="meta">Co-founder, since 2023</p>
+        <p>A company built around semi-automated QSP model development. I led the product from architecture and machine-learning pipeline to go-to-market.</p>
+        <p class="meta"><a href="https://fireqsp.com/">fireqsp.com</a></p>
+      </article>
     </div>
-    <footer>
-        <p>&copy; 2025 Ali Farnoud</p>
-        <div class="social-media">
-            <a href="https://github.com/AFarnoud" target="_blank">GitHub</a>
-            <a href="https://linkedin.com/in/ali-farnoud" target="_blank">LinkedIn</a>
-            <a href="https://x.com/Farnoud_Ali" target="_blank">Twitter</a>
-        </div>
-    </footer>
+  </section>
+
+  <section class="line" id="pharmacometrics">
+    <h2>Machine learning inside pharmacometrics</h2>
+
+    <article class="project">
+      <div>
+        <h3>A neural network for falling platelet counts</h3>
+        <p class="meta">With Reza Najafi Zare, David Busse, Ida Neldemo, Alejandro Pérez Pitarch and Lena Friberg. PAGE 2024, conference abstract</p>
+        <p>Some cancer drugs push platelet counts dangerously low. A standard model predicts the drop, but the part that describes how the body fights back often has to be refined by trial and error.</p>
+        <p>We let a neural network learn that part from 82 patients treated with brigimadlin. It found a suitable function and estimated the parameters in under two hours, and it predicted better than both the standard model and the one refined by hand.</p>
+        <p class="meta"><a href="https://www.page-meeting.org/?abstract=11106">Read the abstract</a></p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 360 198" role="img" aria-label="Diagram of the platelet model. The drug slows growing cells, which mature in steps into platelets in the blood. A neural network learns the feedback from blood platelets to growing cells.">
+          <defs>
+            <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ink)"/></marker>
+            <marker id="tip-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--blue)"/></marker>
+          </defs>
+          <g fill="none" stroke="var(--ink)" stroke-width="1.5">
+            <path d="M54 24V52M44 52H64"/>
+            <path d="M107 82H122" marker-end="url(#tip)"/><path d="M143 82H158" marker-end="url(#tip)"/><path d="M179 82H194" marker-end="url(#tip)"/><path d="M215 82H230" marker-end="url(#tip)"/>
+          </g>
+          <g fill="none" stroke="var(--blue)" stroke-width="2">
+            <path d="M295 104V150H214"/><path d="M146 150H54V106" marker-end="url(#tip-blue)"/>
+          </g>
+          <g fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5">
+            <rect x="1" y="60" width="106" height="44" rx="4"/><rect x="123" y="67" width="20" height="30" rx="4"/><rect x="159" y="67" width="20" height="30" rx="4"/><rect x="195" y="67" width="20" height="30" rx="4"/><rect x="231" y="60" width="128" height="44" rx="4"/>
+          </g>
+          <path d="M158 136L180 128M158 136L180 150M158 136L180 172M158 164L180 128M158 164L180 150M158 164L180 172M180 128L202 136M180 150L202 136M180 172L202 136M180 128L202 164M180 150L202 164M180 172L202 164" stroke="var(--blue)" stroke-opacity=".5"/>
+          <g fill="var(--blue)"><circle cx="158" cy="136" r="4"/><circle cx="158" cy="164" r="4"/><circle cx="180" cy="128" r="4"/><circle cx="180" cy="150" r="4"/><circle cx="180" cy="172" r="4"/><circle cx="202" cy="136" r="4"/><circle cx="202" cy="164" r="4"/></g>
+          <g fill="var(--ink)" text-anchor="middle">
+            <text x="54" y="16">Drug</text><text x="54" y="87">Growing cells</text><text x="169" y="54">Maturing</text><text x="295" y="87">Platelets in blood</text><text x="180" y="195">Feedback, learned by the network</text>
+          </g>
+        </svg>
+        <figcaption class="meta">The neural network replaces one term. The rest of the model keeps its biological meaning.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Machine learning against a population model</h3>
+        <p class="meta">With Lina Keutzer, Ulrika Simonsson and the UNITE4TB consortium. Pharmaceutics, 2022</p>
+        <p>We gave both approaches the same simulated data for the antibiotic rifampicin. The slowest machine-learning model ran in 8 minutes; the population model needed more than 3 hours.</p>
+        <p>The speed has a price. The algorithms say less about mechanism, and they only predict well once they have seen a few blood samples from the patient.</p>
+        <p class="meta"><a href="https://doi.org/10.3390/pharmaceutics14081530">Read the paper</a></p>
+      </div>
+      <figure>
+        <dl class="bars">
+          <dt>No blood samples</dt><dd class="usual" style="--share: .41">0.41</dd>
+          <dt>2 samples per occasion</dt><dd class="usual" style="--share: .69">0.69</dd>
+          <dt>6 samples per occasion</dt><dd style="--share: .97">0.97</dd>
+        </dl>
+        <figcaption class="meta">How well the best algorithm (LASSO) predicted 24-hour drug exposure, as R². A perfect prediction scores 1.</figcaption>
+      </figure>
+    </article>
+
+    <div class="project side">
+      <article>
+        <h3>Covariate selection without code</h3>
+        <p class="meta">With Luis Wirth. PAGE 2026, conference abstract</p>
+        <p>Which patient characteristics belong in a population model? This app answers with machine learning and needs no programming. In five population pharmacokinetic studies, its choices were consistent with the standard stepwise method in NONMEM.</p>
+        <p class="meta"><a href="https://www.page-meeting.org/?abstract=11974">Read the abstract</a></p>
+      </article>
+      <article>
+        <h3>Shared benchmarks for predictive AI</h3>
+        <p class="meta">With 13 co-authors from industry and research. CPT: Pharmacometrics &amp; Systems Pharmacology, 2026</p>
+        <p>New algorithms are hard to compare while realistic clinical data stay out of reach. With colleagues from AbbVie, Novo Nordisk, Sanofi, Fraunhofer and others, I called for common datasets and metrics. A working group now carries this forward.</p>
+        <p class="meta"><a href="https://doi.org/10.1002/psp4.70155">Read the paper</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="line" id="response">
+    <h2>Who responds, and why</h2>
+
+    <div class="project side">
+      <article>
+        <h3>OncoBird</h3>
+        <p class="meta">With Alexander Ohnmacht, Michael Menden and colleagues. Nature Communications, 2023</p>
+        <p>OncoBird searches the data of a randomized trial for genetic changes that predict who benefits from which drug. In FIRE-3, a phase III trial in metastatic colorectal cancer, it identified five such biomarkers. Patients with an amplification on chromosome 20q, for example, did better on cetuximab than on bevacizumab.</p>
+        <p class="meta"><a href="https://doi.org/10.1038/s41467-023-41011-4">Read the paper</a></p>
+      </article>
+      <article>
+        <h3>A map of inflamed skin</h3>
+        <p class="meta">With A. Schäbitz, C. Hillig, S. Eyerich and colleagues. Nature Communications, 2022</p>
+        <p>We placed 62,000 gene-expression profiles from 31 patients back into the tissue they came from. Only a few cytokine transcripts drive the disease, but each sets off a large cascade in the cells around it.</p>
+        <p class="meta"><a href="https://doi.org/10.1038/s41467-022-35319-w">Read the paper</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="line" id="delivery">
+    <h2>Getting the drug to where it acts</h2>
+
+    <div class="project side">
+      <article>
+        <h3>LungVis 1.0</h3>
+        <p class="meta">With Lin Yang, Otmar Schmid and colleagues. Nature Communications, 2024</p>
+        <p>Deep learning reads microscope images of whole mouse lungs and maps where nanoparticles land. Aerosols spread evenly and reached the farthest air sacs. Liquid delivery left patches.</p>
+        <p class="meta"><a href="https://doi.org/10.1038/s41467-024-54267-1">Read the paper</a></p>
+      </article>
+      <article>
+        <h3>Learning from simulations</h3>
+        <p class="meta">With Hesam Tofighian, Ingo Baumann, Otmar Schmid and colleagues. Pharmaceuticals, 2023</p>
+        <p>We simulated 45 ways of inhaling a drug through the nose and trained machine-learning models on the results, so that the next prediction can skip the simulation. The best model reached an R² of 0.96.</p>
+        <p class="meta"><a href="https://doi.org/10.3390/ph16010081">Read the paper</a></p>
+      </article>
+      <article>
+        <h3>Where it started</h3>
+        <p class="meta">PhD, Heidelberg University, 2015 to 2018</p>
+        <p>From a CT scan of one patient’s nose to a simulation of how a pulsating aerosol moves through it, run on high-performance computers. I also worked with PARI on the design of inhaler devices.</p>
+        <p class="meta"><a href="https://doi.org/10.1063/5.0024264">Read the paper that followed, in Physics of Fluids</a></p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="end" id="contact">
+  <div class="wrap">
+    <h2>Working on AI in clinical pharmacology? Write to me.</h2>
+    <a class="mail" href="mailto:alifarnod@gmail.com">alifarnod@gmail.com</a>
+    <ul class="profiles">
+      <li><a href="https://www.linkedin.com/in/ali-farnoud/">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=hMi526QAAAAJ">Google Scholar</a></li>
+      <li><a href="https://orcid.org/0000-0002-9298-5497">ORCID</a></li>
+      <li><a href="https://github.com/AFarnoud">GitHub</a></li>
+      <li><a href="https://www.researchgate.net/profile/Ali-Farnoud">ResearchGate</a></li>
+      <li><a href="https://x.com/Farnoud_Ali">X</a></li>
+    </ul>
+    <p class="meta">© 2026 Ali Farnoud. The views on this site are my own.</p>
+  </div>
+</footer>
 </body>
 </html>
