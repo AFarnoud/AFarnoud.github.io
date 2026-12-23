@@ -64,6 +64,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .wrap { width: min(100% - 2 * max(5vw, 20px), 1180px); margin-inline: auto; }
 .meta { font: 400 0.9375rem/1.5 var(--sans); color: var(--soft); }
+.keep { white-space: nowrap; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 2; padding: 0.5rem 1rem; background: var(--navy); color: var(--paper); }
 
@@ -99,11 +100,14 @@ a:hover { text-decoration-thickness: 2px; }
 .hero h1 { grid-area: title; align-self: end; }
 .hero .portrait { grid-area: portrait; align-self: end; width: 100%; height: auto; mix-blend-mode: darken; }
 .hero-text { grid-area: text; display: grid; gap: 1.75rem; align-content: start; padding-bottom: 2.5rem; }
-.hero-text > p:first-child { max-width: 36em; font-size: 1.2rem; }
+.hero-text > p { max-width: 36em; }
+.hero-text .role { font: 600 1rem/1.45 var(--sans); }
+.hero-text .lead { font-size: 1.2rem; }
+.hero + section { border-top: 1px solid var(--ink); }
 .profiles { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font: 500 0.9375rem/2 var(--sans); }
 
 /* Home: the dose figure */
-.dose { border-top: 1px solid var(--ink); padding-block: clamp(2.5rem, 5vw, 4rem) var(--band); }
+.dose { padding-block: var(--band); }
 .dose-grid { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 2rem var(--gap); }
 .dose-text { display: grid; gap: 1.5rem; align-content: start; }
 .dose form { display: grid; gap: 1rem; font: 500 1rem/1.3 var(--sans); }
@@ -143,6 +147,8 @@ a:hover { text-decoration-thickness: 2px; }
 .dose figcaption { margin-top: 1rem; }
 details { font: 400 0.9375rem/1.5 var(--sans); }
 summary { padding-block: 0.6rem; color: var(--blue); font-weight: 500; cursor: pointer; }
+details p { max-width: 42em; margin-block: 0.25rem 0.75rem; }
+details table + p { margin-top: 0.75rem; }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 0.4rem 1.25rem 0.4rem 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
 thead th { border: 0; color: var(--soft); }
@@ -167,6 +173,11 @@ thead th { border: 0; color: var(--soft); }
 .papers a:hover, .year li > a:hover { color: var(--blue); }
 .papers .meta { display: block; margin-top: 0.15rem; }
 
+/* Home: the leadership record. A figure, then what it stands for. */
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); align-content: start; }
+.figures dt { color: var(--navy); font-size: clamp(2.6rem, 1.9rem + 2.4vw, 3.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; }
+.figures dd { margin-top: 0.6rem; font-size: 1.0625rem; line-height: 1.45; }
+
 /* Home: platforms */
 .built { padding-block: var(--band); background: var(--pale); }
 .built ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
@@ -188,8 +199,18 @@ thead th { border: 0; color: var(--soft); }
 .project figure { align-self: start; }
 .project figure svg { width: 100%; max-width: 25rem; height: auto; font: 500 13px var(--sans); }
 .project figcaption { margin-top: 0.75rem; max-width: 25rem; }
-.project.side { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.project.side { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); row-gap: 2.75rem; }
 .project.side > article { max-width: 34em; }
+.methods b { margin-right: 0.35em; color: var(--ink); font-weight: 600; }
+/* A step-by-step flow: filled dots are agents, diamonds are human checks. */
+.flow { display: grid; gap: 0.9rem; max-width: 25rem; padding-left: 1.9rem; font: 400 1rem/1.4 var(--sans); }
+.flow li { position: relative; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: calc(-1.9rem + 7px); top: 0.7em; bottom: calc(-0.9rem - 0.7em); border-left: 2px solid var(--navy); }
+.flow li::before { content: ""; position: absolute; z-index: 1; left: -1.9rem; top: 0.22em; width: 16px; height: 16px; border: 2px solid var(--navy); border-radius: 50%; background: var(--paper); }
+.flow b { font-weight: 600; }
+.flow .agent::before { background: var(--navy); }
+.flow .check { color: var(--blue); font-weight: 500; }
+.flow .check::before { left: calc(-1.9rem + 2px); top: 0.32em; width: 12px; height: 12px; border-color: var(--blue); border-radius: 1px; transform: rotate(45deg); }
 .bars { display: grid; gap: 0.4rem; max-width: 25rem; font: 500 0.9375rem/1.3 var(--sans); }
 .bars dt:not(:first-child) { margin-top: 0.8rem; }
 .bars dd { display: flex; align-items: center; gap: 0.6rem; }
@@ -197,12 +218,19 @@ thead th { border: 0; color: var(--soft); }
 .bars dd.usual::before { background: #9fb6cf; }
 
 /* Publications */
+.start { padding-block: 2rem var(--band); border-top: 1px solid var(--ink); }
+.start ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.25rem var(--gap); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.start h3 { font: 500 0.9375rem/1.4 var(--sans); letter-spacing: 0; color: var(--soft); }
+.start a { display: inline-block; margin-top: 0.3rem; color: inherit; font-size: 1.4rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; text-decoration-color: var(--blue); }
+.start a:hover { color: var(--blue); }
+.start p { margin-top: 0.5rem; max-width: 32em; }
+.all { margin-bottom: 1.5rem; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
 .filters button { padding: 0.75rem 1rem; border: 1px solid var(--ink); border-radius: 3px; background: none; color: var(--ink); font: 500 1rem/1.2 var(--sans); cursor: pointer; }
 .filters button:hover { background: var(--pale); }
 .filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--paper); }
 .year { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem var(--gap); padding-block: 2rem; border-top: 1px solid var(--line); }
-.year h2 { font-size: 1.75rem; }
+.year h3 { font-size: 1.75rem; }
 .year ol { display: grid; gap: 1.75rem; }
 .year strong { white-space: nowrap; }
 .year li { max-width: 46em; }
@@ -223,6 +251,7 @@ thead th { border: 0; color: var(--soft); }
 .cv article .points { margin-top: 0.75rem; }
 .cv .facts { display: grid; gap: 1rem; }
 .cv .facts dt { font-weight: 600; }
+@media (min-width: 721px) { .cv .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem clamp(1.5rem, 3vw, 2.5rem); } }
 .cv .numbered { display: grid; gap: 0.9rem; padding-left: 1.75rem; list-style: decimal; }
 .cv .numbered a { color: inherit; text-decoration-color: var(--blue); }
 .cv .numbered a:hover { color: var(--blue); }
@@ -240,14 +269,20 @@ thead th { border: 0; color: var(--soft); }
   .dose-grid, .question .wrap, .row, .project, .cv section { grid-template-columns: minmax(0, 1fr); }
   .built ul { grid-template-columns: minmax(0, 1fr); }
   .chart { height: 300px; }
-  .project.side { row-gap: 2.5rem; }
   .project figure svg { font-size: 14.75px; }
 }
 @media (max-width: 720px) {
   .hero { grid-template: "title" "portrait" "text" / minmax(0, 1fr); }
   .hero .portrait { justify-self: center; width: min(78%, 340px); }
   .cv-head { align-items: start; }
-  .year { grid-template-columns: minmax(0, 1fr); }
+  .year, .figures { grid-template-columns: minmax(0, 1fr); }
+  .figures > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; align-items: baseline; }
+  .figures dd { margin-top: 0; }
+}
+@media (max-width: 480px) { /* Contact moves up beside the name, so the menu fits on one line */
+  .top { position: relative; }
+  .top nav { gap: 0 0.8rem; }
+  .top nav a[href$="#contact"] { position: absolute; right: 0; top: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -264,7 +299,7 @@ thead th { border: 0; color: var(--soft); }
   .cv section { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.5rem 1.5rem; padding-block: 1.1rem; }
   .cv article + article { margin-top: 1.2rem; }
   .cv .points { gap: 0.25rem; }
-  .cv .facts { gap: 0.6rem; }
+  .cv .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.75rem; }
   .cv .numbered { gap: 0.25rem; font-size: 0.92em; }
   .cv h1 { font-size: 2.6rem; }
   h2, h3 { break-after: avoid; }
