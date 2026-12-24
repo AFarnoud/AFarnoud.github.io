@@ -241,7 +241,8 @@ thead th { border: 0; color: var(--soft); }
 /* Resume */
 .cv-head { grid-template-columns: minmax(0, 1fr) clamp(6rem, 18vw, 13rem); align-items: end; }
 .cv-head > div { display: grid; gap: 1rem; }
-.cv-head p:not(.actions) { font-size: 1.2rem; }
+.cv-head p { font-size: 1.2rem; }
+.cv-head p + p { margin-top: -0.6rem; }
 .cv-head img { width: 100%; height: auto; mix-blend-mode: darken; }
 .cv section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.25rem var(--gap); padding-block: 2.25rem; border-top: 1px solid var(--line); }
 .cv h2 { font-size: 1.5rem; }
